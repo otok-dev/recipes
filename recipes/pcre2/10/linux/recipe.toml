@@ -6,7 +6,7 @@ api = 1
 library = "pcre2"
 name = "pcre2"
 version = "10.49"
-revision = 1
+revision = 2
 license = "BSD-3-Clause WITH PCRE2-exception"
 license-files = ["LICENCE.md"]
 homepage = "https://pcre2project.github.io/pcre2/"
@@ -14,6 +14,8 @@ documentation = "https://pcre2project.github.io/pcre2/doc/"
 description = "PCRE2, Perl-compatible regular expressions: pattern matching with the syntax and semantics of Perl 5, and a JIT compiler."
 keywords = ["regex", "regular-expressions", "pcre"]
 linkage = ["static", "dynamic"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
 
 [source]
 url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
