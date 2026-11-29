@@ -5,8 +5,8 @@
 api = 1
 library = "ffmpeg"
 name = "ffmpeg"
-version = "9.0.2"
-revision = 3
+version = "9.0.3"
+revision = 1
 license = "LGPL-2.1-or-later"
 license-files = ["COPYING.LGPLv2.1", "LICENSE.md"]
 homepage = "https://ffmpeg.org"
@@ -17,16 +17,15 @@ linkage = ["static", "dynamic"]
 c-standard = ">= 11"
 
 # The tag of the release in FFmpeg's mirror on GitHub (ffmpeg.org often fails to answer): its tree is that of the
-# release archive ffmpeg-9.0.2.tar.xz, signed by FFmpeg's release key FCF9 86EA 15E6 E293 A564 4F10 B432 2F04 D676 58D8,
+# release archive ffmpeg-9.x.x.tar.xz, signed by FFmpeg's release key FCF9 86EA 15E6 E293 A564 4F10 B432 2F04 D676 58D8,
 # without the file VERSION, which build.lua writes from RELEASE as the archive has it.
 [source]
 git = "https://github.com/FFmpeg/FFmpeg"
-commit = "946fcce07b6dcd0331c8cc609192aeff5e1924f8"
-tag = "n9.0.2"
+commit = "76c070aa057b590b75343e848f8b98b03c496572"
+tag = "n9.0.3"
 # libswscale compiles libavfilter's frame pool too: under names of its own, so that the static libraries do not both
-# define them; ff_sws_chroma_pos, which libswscale's graph calls, out of the code of
-# --enable-unstable (FFmpeg 9.0.2 defines it there only)
-patches = ["patches/0001-swscale-framepool-names.patch", "patches/0002-swscale-chroma-pos.patch"]
+# define them
+patches = ["patches/0001-swscale-framepool-names.patch"]
 
 [platforms]
 supported = ["linux"]
