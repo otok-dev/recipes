@@ -5,7 +5,7 @@ api = 1
 library = "lzma"
 name = "lzma"
 version = "5.8.4"
-revision = 3
+revision = 4
 license = "0BSD"
 # COPYING tells which license applies to which part; liblzma is 0BSD
 license-files = ["COPYING", "COPYING.0BSD"]
@@ -13,6 +13,8 @@ homepage = "https://tukaani.org/xz/"
 description = "liblzma, the LZMA and XZ compression library of XZ Utils."
 keywords = ["compression", "lzma", "xz"]
 linkage = ["static", "dynamic"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
 
 [source]
 git = "https://github.com/tukaani-project/xz"
