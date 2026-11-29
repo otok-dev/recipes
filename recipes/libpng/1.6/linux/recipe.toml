@@ -5,13 +5,15 @@ api = 1
 library = "libpng"
 name = "libpng"
 version = "1.6.59"
-revision = 1
+revision = 2
 license = "libpng-2.0"
 license-files = ["LICENSE"]
 homepage = "http://www.libpng.org/pub/png/libpng.html"
 description = "libpng, the reference library for PNG images."
 keywords = ["png", "image"]
 linkage = ["static", "dynamic"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
 
 [source]
 git = "https://github.com/pnggroup/libpng"
