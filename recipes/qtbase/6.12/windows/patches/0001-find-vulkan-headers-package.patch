@@ -1,0 +1,23 @@
+diff --git a/cmake/FindWrapVulkanHeaders.cmake b/cmake/FindWrapVulkanHeaders.cmake
+index 92510ae..37bb219 100644
+--- a/cmake/FindWrapVulkanHeaders.cmake
++++ b/cmake/FindWrapVulkanHeaders.cmake
+@@ -10,6 +10,18 @@ endif()
+ 
+ set(WrapVulkanHeaders_FOUND OFF)
+ 
++# Vulkan-Headers' own package first, which it installs beside the headers and package managers give without the
++# loader; then CMake's FindVulkan, which needs an SDK or the headers in the system's directories.
++find_package(VulkanHeaders CONFIG QUIET)
++if(TARGET Vulkan::Headers)
++    set(WrapVulkanHeaders_FOUND ON)
++    add_library(WrapVulkanHeaders::WrapVulkanHeaders INTERFACE IMPORTED)
++    target_link_libraries(WrapVulkanHeaders::WrapVulkanHeaders INTERFACE Vulkan::Headers)
++    set_target_properties(WrapVulkanHeaders::WrapVulkanHeaders PROPERTIES
++        _qt_is_nolink_target TRUE _qt_skip_include_dir_for_pri TRUE)
++    return()
++endif()
++
+ find_package(Vulkan ${WrapVulkanHeaders_FIND_VERSION} QUIET)
+ 
+ # We are interested only in include headers. The libraries might be missing, so we can't check the

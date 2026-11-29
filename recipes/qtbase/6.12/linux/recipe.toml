@@ -1,0 +1,125 @@
+# The otok recipe of Qt's base module (https://github.com/otok-dev/otok): qtbase for Linux, from the release archive,
+# with GCC or Clang; dynamic, delivered as Qt's own installed tree (recipe-toml.md 3.2) in the group Qt, which Qt's other
+# modules join. zlib, libpng, libjpeg, HarfBuzz, PCRE2, OpenSSL, Brotli, zstd and, as an option, ICU of otok's recipes,
+# static inside Qt's libraries, instead of the copies Qt bundles or none; the window system (X11 through xcb), OpenGL,
+# fontconfig, FreeType, CUPS and libSM of the system, and its libdbus loaded at run time. A tree per configuration.
+[recipe]
+api = 1
+library = "qtbase"
+name = "qtbase"
+version = "6.12.0"
+revision = 1
+# Qt's own code, and the third-party code it still bundles: double-conversion, md4c, SQLite, TinyCBOR, the emoji
+# segmenter and others (their notices in LICENSES/)
+license = "(LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND Apache-2.0 AND BSD-3-Clause AND MIT AND blessing"
+license-files = [
+    "LICENSES/LGPL-3.0-only.txt", "LICENSES/GPL-2.0-only.txt", "LICENSES/GPL-3.0-only.txt",
+    "LICENSES/Apache-2.0.txt", "LICENSES/BSD-3-Clause.txt", "LICENSES/MIT.txt", "LICENSES/blessing.txt",
+]
+homepage = "https://www.qt.io"
+description = "Qt's base module: Core, Gui, Widgets, Network, Sql, Concurrent, PrintSupport, OpenGL and Test, with moc, rcc, uic and Qt's CMake API."
+keywords = ["qt", "gui", "widgets", "framework"]
+linkage = ["dynamic"]
+# Qt 6 is C++17 at least
+cxx-standard = ">= 17"
+consumer = "tree"
+tree-group = "Qt"
+
+[source]
+url = "https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz"
+sha256 = "a951bd163c7b80fc6b8c88d7668fb56abf91c152373e13c10666763238131307"
+# the consumer's Qt6::Gui finds the Vulkan headers by Vulkan-Headers' own package (VulkanHeaders) too
+patches = ["patches/0001-find-vulkan-headers-package.patch"]
+
+[options.icu]
+type = "bool"
+default = false
+additive = true
+doc = "ICU of otok's recipe inside QtCore (about 30 MB of its data): QCollator's collation by the rules of any language, the case mappings of QLocale::toUpper and toLower that depend on the language, and every codec ICU knows in QStringConverter. Without it, QCollator collates as the C library does for the process's locale, and QStringConverter has Qt's own codecs."
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]
+
+# What Qt takes of the build machine's system (recipe-toml.md 3.3), the interfaces the consumer's machine has: the X11
+# window system through xcb and its utility libraries, xkbcommon, OpenGL with GLX and EGL, and fontconfig with the
+# FreeType it hands its faces to (FcFreeTypeQueryFace): Qt takes the system's FreeType, since a FreeType of its own would
+# meet the system's in one process; CUPS (printers), libSM with libICE (X11's session management), and AT-SPI's headers
+# for the accessibility bridge, which speaks D-Bus through the libdbus Qt loads at run time.
+[system]
+pkg-config = [
+    "xcb", "xcb-cursor", "xcb-glx", "xcb-icccm", "xcb-image", "xcb-keysyms", "xcb-randr", "xcb-render", "xcb-renderutil",
+    "xcb-shape", "xcb-shm", "xcb-sync", "xcb-util", "xcb-xfixes", "xcb-xkb", "x11", "x11-xcb", "xkbcommon", "xkbcommon-x11",
+    "fontconfig", "freetype2", "gl", "glx", "egl", "cups", "sm", "ice", "atspi-2",
+]
+packages = { debian = [
+    "libxcb1-dev", "libxcb-cursor-dev", "libxcb-glx0-dev", "libxcb-icccm4-dev", "libxcb-image0-dev", "libxcb-keysyms1-dev",
+    "libxcb-randr0-dev", "libxcb-render0-dev", "libxcb-render-util0-dev", "libxcb-shape0-dev", "libxcb-shm0-dev",
+    "libxcb-sync-dev", "libxcb-util-dev", "libxcb-xfixes0-dev", "libxcb-xkb-dev", "libx11-dev", "libx11-xcb-dev",
+    "libxkbcommon-dev", "libxkbcommon-x11-dev", "libfontconfig-dev", "libfreetype-dev", "libgl-dev", "libegl-dev",
+    "libcups2-dev", "libsm-dev", "libice-dev", "libatspi2.0-dev",
+], fedora = [
+    "libxcb-devel", "xcb-util-cursor-devel", "xcb-util-image-devel", "xcb-util-keysyms-devel", "xcb-util-renderutil-devel",
+    "xcb-util-wm-devel", "xcb-util-devel", "libX11-devel", "libxkbcommon-devel", "libxkbcommon-x11-devel",
+    "fontconfig-devel", "freetype-devel", "libglvnd-devel", "mesa-libGL-devel", "mesa-libEGL-devel", "cups-devel",
+    "libSM-devel", "libICE-devel", "at-spi2-core-devel",
+], arch = [
+    "libxcb", "xcb-util-cursor", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm", "xcb-util",
+    "libx11", "libxkbcommon", "libxkbcommon-x11", "fontconfig", "freetype2", "libglvnd", "mesa", "libcups", "libsm",
+    "libice", "at-spi2-core",
+] }
+
+[deps.zlib]
+version = ">= 1.2"
+default-recipe = "apotocki/zlib"
+linkage = "static"
+
+[deps.libpng]
+version = ">= 1.6"
+default-recipe = "apotocki/libpng"
+linkage = "static"
+
+[deps.libjpeg-turbo]
+version = ">= 3.0"
+default-recipe = "apotocki/libjpeg-turbo"
+linkage = "static"
+
+[deps.harfbuzz]
+version = ">= 8.0"
+default-recipe = "apotocki/harfbuzz"
+linkage = "static"
+
+[deps.pcre2]
+version = ">= 10.40"
+default-recipe = "apotocki/pcre2"
+linkage = "static"
+requires-options = { pcre2-16 = true }
+
+[deps.openssl]
+version = ">= 3.0"
+default-recipe = "apotocki/openssl"
+linkage = "static"
+
+[deps.brotli]
+version = ">= 1.0"
+default-recipe = "apotocki/brotli"
+linkage = "static"
+
+[deps.zstd]
+version = ">= 1.3"
+default-recipe = "apotocki/zstd"
+linkage = "static"
+
+[deps.icu4c]
+version = ">= 70"
+default-recipe = "apotocki/icu4c"
+linkage = "static"
+when = { option = "icu" }
+
+[deps.vulkan-headers]
+version = ">= 1.3"
+default-recipe = "apotocki/vulkan-headers"
+
+[toolchains]
+cmake = { version = ">= 3.22", default-recipe = "apotocki/cmake" }
+ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
