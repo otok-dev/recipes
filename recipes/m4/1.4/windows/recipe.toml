@@ -1,13 +1,14 @@
 # The otok recipe of GNU M4 (https://github.com/otok-dev/otok): the m4 macro processor for the builds of other recipes,
 # which name it as their toolchain (`m4 = { default-recipe = "apotocki/m4" }`), flex and Bison among them, which run it
 # and carry it beside their programs; on Windows: built from the release archive with its configure and make under
-# MSYS2 (the tree of the make recipe) and MSVC, a program of Windows needing no runtime of MSYS2 or Cygwin.
+# MSYS2 (the tree of the make recipe) and MSVC, a program of Windows needing no runtime of MSYS2 or Cygwin; patched to
+# write itself the here-documents given to cat in syscmd and esyscmd, which cmd cannot run (Bison's messages).
 [recipe]
 api = 1
 library = "m4"
 name = "m4"
 version = "1.4.21"
-revision = 1
+revision = 2
 license = "GPL-3.0-or-later"
 license-files = ["COPYING"]
 homepage = "https://www.gnu.org/software/m4/"
@@ -22,6 +23,7 @@ programs = ["m4"]
 url = "https://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.xz"
 sha256 = "f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66"
 mirrors = ["https://ftpmirror.gnu.org/gnu/m4/m4-1.4.21.tar.xz"]
+patches = ["patches/0001-here-documents.patch"]
 
 [platforms]
 supported = ["windows"]

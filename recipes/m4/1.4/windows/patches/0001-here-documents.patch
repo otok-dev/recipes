@@ -1,0 +1,109 @@
+m4 on Windows: syscmd and esyscmd of cat with a here-document, which cmd cannot run.
+
+On Windows syscmd and esyscmd run their command with cmd /c (configure --with-syscmd-shell=cmd), which has no
+here-documents. Bison's skeletons print their messages with `m4_syscmd([cat <<'_m4eof' … _m4eof])` (b4_cat in
+data/skeletons/bison.m4), so Bison's errors and warnings about skeletons were lost.
+
+- src/builtin.c: when the shell is cmd and the command is `cat <<'WORD'` or `cat <<"WORD"`, the lines after the first
+  up to a line holding WORD alone and nothing after it, m4 writes those lines itself, as sh would: syscmd to its
+  standard output, esyscmd into the expansion, sysval 0. A delimiter without quotes (the text expanded by sh), `<<-`
+  or anything else still goes to cmd /c.
+
+diff -ruN a/src/builtin.c b/src/builtin.c
+--- a/src/builtin.c	2026-02-03 20:11:46.000000000 +0100
++++ b/src/builtin.c	2026-11-28 20:03:55.617183900 +0100
+@@ -954,6 +954,62 @@
+ /* Exit code from last "syscmd" command.  */
+ static int sysval;
+ 
++#if W32_NATIVE
++/* The text of CMD when it is cat of a here-document whose delimiter is
++   quoted, `cat <<'EOF'' and the text up to a line holding EOF alone,
++   which cmd, the shell of syscmd and esyscmd on Windows, cannot run:
++   Bison's skeletons print their messages so (b4_cat).  Sets *LEN and
++   returns the start of the text, the lines after the first, as sh
++   would write them; NULL for any other command.  */
++static const char *
++w32_here_document (const char *cmd, size_t *len)
++{
++  const char *p, *word, *word_end, *text, *line, *eol;
++  char quote;
++
++  if (strncmp (cmd, "cat <<", 6) != 0)
++    return NULL;
++  p = cmd + 6;
++  while (*p == ' ')
++    p++;
++  quote = *p;
++  if (quote != '\'' && quote != '"')
++    return NULL;
++  word = ++p;
++  while (*p && *p != quote && *p != '\n')
++    p++;
++  if (*p != quote || p == word)
++    return NULL;
++  word_end = p++;
++  while (*p == ' ' || *p == '\t')
++    p++;
++  if (*p != '\n')
++    return NULL;
++  text = ++p;
++
++  for (line = text; *line; line = eol + 1)
++    {
++      size_t n;
++      eol = strchr (line, '\n');
++      n = eol ? (size_t) (eol - line) : strlen (line);
++      if (n == (size_t) (word_end - word) && memcmp (line, word, n) == 0)
++        {
++          /* nothing may follow the delimiter's line */
++          const char *rest = line + n;
++          while (*rest == ' ' || *rest == '\t' || *rest == '\n')
++            rest++;
++          if (*rest)
++            return NULL;
++          *len = (size_t) (line - text);
++          return text;
++        }
++      if (!eol)
++        break;
++    }
++  return NULL;
++}
++#endif
++
+ static void
+ m4_syscmd (struct obstack *obs MAYBE_UNUSED, int argc, token_data **argv)
+ {
+@@ -973,6 +1029,15 @@
+ #if W32_NATIVE
+   if (strstr (SYSCMD_SHELL, "cmd"))
+     {
++      size_t len;
++      const char *text = w32_here_document (cmd, &len);
++      if (text)
++        {
++          /* what cat would write to the standard output of m4 */
++          fwrite (text, 1, len, stdout);
++          sysval = fflush (stdout) == 0 ? 0 : 1;
++          return;
++        }
+       prog_args[0] = "cmd";
+       prog_args[1] = "/c";
+       prog_args[2] = cmd;
+@@ -1029,6 +1094,15 @@
+ #if W32_NATIVE
+   if (strstr (SYSCMD_SHELL, "cmd"))
+     {
++      size_t len;
++      const char *text = w32_here_document (cmd, &len);
++      if (text)
++        {
++          /* what cat would write into the expansion */
++          obstack_grow (obs, text, len);
++          sysval = 0;
++          return;
++        }
+       prog_args[0] = "cmd";
+       prog_args[1] = "/c";
+       prog_args[2] = cmd;
