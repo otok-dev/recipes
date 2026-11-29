@@ -5,13 +5,15 @@ api = 1
 library = "zlib"
 name = "zlib"
 version = "1.3.2"
-revision = 2
+revision = 3
 license = "Zlib"
 license-files = ["LICENSE"]
 homepage = "https://zlib.net"
 description = "zlib, the general-purpose compression library."
 keywords = ["compression", "deflate", "zlib"]
 linkage = ["static", "dynamic"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
 
 [source]
 url = "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz"
