@@ -1,0 +1,39 @@
+Bison 3.8.2 on Windows: its files written and quoted binary.
+
+- src/files.c: xfopen() opens the files Bison writes ("w": the parser, its header, the report, the graph, the XML) as
+  "wb", so that they have the line ends of Bison elsewhere (LF), byte for byte, not CR LF.
+- src/location.c: the grammar file a message quotes a line of is opened "rb". location.c reads it with its own handling
+  of CR LF (caret_getc_internal) and positions by ftell() and fseek(); opened as text on Windows, a file of LF line ends
+  gives offsets that do not match what was read, and the line quoted under a message was another one, shifted
+  (`fine api.pure full` under an error of line 2).
+
+"b" changes nothing on POSIX.
+
+diff -ruN a/src/files.c b/src/files.c
+--- a/src/files.c	2021-06-23 06:48:48.000000000 +0200
++++ b/src/files.c	2026-11-28 20:45:50.035752300 +0100
+@@ -138,6 +138,12 @@
+ FILE *
+ xfopen (const char *name, const char *mode)
+ {
++#ifdef _WIN32
++  /* The outputs written binary, with the line ends of Bison elsewhere (LF),
++     not those of text on Windows (CR LF).  */
++  if (strcmp (mode, "w") == 0)
++    mode = "wb";
++#endif
+   FILE *res = fopen_safer (name, mode);
+   if (!res)
+     error (EXIT_FAILURE, get_errno (),
+diff -ruN a/src/location.c b/src/location.c
+--- a/src/location.c	2026-11-28 20:40:34.362931000 +0100
++++ b/src/location.c	2026-11-28 20:40:34.392505200 +0100
+@@ -268,7 +268,7 @@
+   if (!caret_info.pos.file)
+     {
+       caret_info.pos.file = file;
+-      if ((caret_info.file = fopen (caret_info.pos.file, "r")))
++      if ((caret_info.file = fopen (caret_info.pos.file, "rb")))
+         {
+           /* If the file is not regular (imagine #line 1 "/dev/stdin"
+              in the input file for instance), don't try to quote the

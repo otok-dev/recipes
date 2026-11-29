@@ -1,0 +1,46 @@
+Bison 3.8.2 with MSVC's C library (the UCRT) as a DLL (/MD): the declaration of free in gnulib's headers.
+
+lib/string.in.h and lib/wchar.in.h declare `void free (void *)` for _GL_ATTRIBUTE_DEALLOC_FREE before the UCRT's
+<corecrt_malloc.h> declares it dllimport, which MSVC refuses (C2375: redefinition; different linkage). Newer gnulib (that
+of GNU M4 1.4.21) declares it as the UCRT does on MSVC, `__declspec (dllimport)` with _DLL; so do these headers here.
+
+diff -ruN a/lib/string.in.h b/lib/string.in.h
+--- a/lib/string.in.h	2021-09-14 06:58:45.000000000 +0200
++++ b/lib/string.in.h	2026-11-28 20:16:26.365418500 +0100
+@@ -89,7 +89,16 @@
+ _GL_EXTERN_C void free (void *);
+ # define free rpl_free
+ #endif
++/* as the UCRT declares it, dllimport with its DLL (/MD), as newer gnulib does */
++#if defined _MSC_VER && !defined free
++_GL_EXTERN_C
++# if defined _DLL
++__declspec (dllimport)
++# endif
++void __cdecl free (void *);
++#else
+ _GL_EXTERN_C void free (void *);
++#endif
+ 
+ /* Clear a block of memory.  The compiler will not delete a call to
+    this function, even if the block is dead after the call.  */
+diff -ruN a/lib/wchar.in.h b/lib/wchar.in.h
+--- a/lib/wchar.in.h	2021-09-14 06:58:45.000000000 +0200
++++ b/lib/wchar.in.h	2026-11-28 20:16:26.388686400 +0100
+@@ -152,7 +152,16 @@
+ _GL_EXTERN_C void free (void *);
+ # define free rpl_free
+ #endif
++/* as the UCRT declares it, dllimport with its DLL (/MD), as newer gnulib does */
++#if defined _MSC_VER && !defined free
++_GL_EXTERN_C
++# if defined _DLL
++__declspec (dllimport)
++# endif
++void __cdecl free (void *);
++#else
+ _GL_EXTERN_C void free (void *);
++#endif
+ 
+ /* Convert a single-byte character to a wide character.  */
+ #if @GNULIB_BTOWC@

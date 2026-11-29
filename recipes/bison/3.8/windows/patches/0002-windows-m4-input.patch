@@ -1,0 +1,119 @@
+Bison 3.8.2 on Windows: the muscles given to m4 through a file, not a pipe; its output read as text.
+
+Bison runs m4 with create_pipe_bidi() of gnulib, writes the muscles to its standard input, closes it, and reads its
+output. On Windows, with the gnulib of Bison 3.8.2, m4 never sees the end of its standard input: it waits for it in
+fgetc() while Bison waits for its output in fread(), forever (seen with the debugger on both). The same m4 reading the
+same muscles through a pipe of another program ends. And m4 writes its standard output as text, CR LF, which the
+scanner of the skeletons refuses ("invalid @ in skeleton").
+
+- src/output.c: on Windows output_skeleton() writes the muscles into a temporary file (_tempnam) first and runs m4 with
+  create_pipe_in(), that file its standard input, its standard output the one pipe Bison reads, in text mode; the file
+  is removed after m4 ends, or when Bison exits after an error (atexit). Elsewhere nothing changes.
+
+diff -ruN a/src/output.c b/src/output.c
+--- a/src/output.c	2021-06-23 06:48:48.000000000 +0200
++++ b/src/output.c	2026-11-28 20:37:00.110541900 +0100
+@@ -712,6 +712,25 @@
+   /* Must be last.  */
+   muscles_m4_output (out);
+ }
++
++#ifdef _WIN32
++# include <fcntl.h>
++# include <io.h>
++
++/* The file of the muscles for m4, removed when m4 ends or Bison exits.  */
++static char *muscles_file = NULL;
++
++static void
++remove_muscles_file (void)
++{
++  if (muscles_file)
++    {
++      remove (muscles_file);
++      free (muscles_file);
++      muscles_file = NULL;
++    }
++}
++#endif
+ 
+ /*---------------------------.
+ | Call the skeleton parser.  |
+@@ -736,6 +755,22 @@
+      cheap sanity check is worthwhile.  */
+   xfclose (xfopen (m4sugar, "r"));
+ 
++#ifdef _WIN32
++  /* On Windows the standard input of m4 is a file holding the muscles, not
++     a pipe: the m4 child of create_pipe_bidi never saw the end of the pipe
++     there, and waited for it while Bison waited for its output.  */
++  char *muscles_name = _tempnam (NULL, "bison-m4-");
++  if (!muscles_name)
++    error (EXIT_FAILURE, get_errno (), _("cannot create a temporary file"));
++  muscles_file = muscles_name;
++  atexit (remove_muscles_file);
++  {
++    FILE *out = xfopen (muscles_name, "w");
++    muscles_output (out);
++    xfclose (out);
++  }
++#endif
++
+   /* Create an m4 subprocess connected to us via two pipes.  */
+ 
+   int filter_fd[2];
+@@ -782,12 +817,22 @@
+         fputc ('\n', stderr);
+       }
+ 
++#ifdef _WIN32
++    pid = create_pipe_in ("m4", m4, argv,
++                          /* directory */ NULL,
++                          /* prog_stdin */ muscles_name,
++                          /* null_stderr */ false,
++                          /* slave_process */ true,
++                          /* exit_on_error */ true,
++                          filter_fd);
++#else
+     pid = create_pipe_bidi ("m4", m4, argv,
+                             /* directory */ NULL,
+                             /* null_stderr */ false,
+                             /* slave_process */ true,
+                             /* exit_on_error */ true,
+                             filter_fd);
++#endif
+   }
+ 
+   free (skeldir);
+@@ -798,15 +843,21 @@
+ 
+   if (trace_flag & trace_muscles)
+     muscles_output (stderr);
++#ifndef _WIN32
+   {
+     FILE *out = xfdopen (filter_fd[1], "w");
+     muscles_output (out);
+     xfclose (out);
+   }
++#endif
+ 
+   /* Read and process m4's output.  */
+   timevar_push (tv_m4);
+   {
++#ifdef _WIN32
++    /* m4 writes its standard output as text, CR LF */
++    _setmode (filter_fd[0], _O_TEXT);
++#endif
+     FILE *in = xfdopen (filter_fd[0], "r");
+     scan_skel (in);
+     /* scan_skel should have read all of M4's output.  Otherwise, when we
+@@ -816,6 +867,9 @@
+     xfclose (in);
+   }
+   wait_subprocess (pid, "m4", false, false, true, true, NULL);
++#ifdef _WIN32
++  remove_muscles_file ();
++#endif
+   timevar_pop (tv_m4);
+ }
+ 
