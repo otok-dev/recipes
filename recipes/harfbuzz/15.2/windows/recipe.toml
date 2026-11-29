@@ -7,7 +7,7 @@ api = 1
 library = "harfbuzz"
 name = "harfbuzz"
 version = "15.2.0"
-revision = 2
+revision = 3
 # HarfBuzz's "Old MIT" license, and the MIT license of Microsoft's USE data compiled into its shaper tables
 license = "MIT-Modern-Variant AND MIT"
 license-files = ["COPYING", "src/ms-use/COPYING"]
@@ -15,6 +15,8 @@ homepage = "https://harfbuzz.github.io"
 description = "HarfBuzz, the text shaping engine: Unicode text and an OpenType font in, positioned glyphs out; and its font subsetter."
 keywords = ["text", "shaping", "font", "opentype", "unicode"]
 linkage = ["static", "dynamic"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
 
 [source]
 git = "https://github.com/harfbuzz/harfbuzz.git"
