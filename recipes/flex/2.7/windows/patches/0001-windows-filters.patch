@@ -417,8 +417,8 @@ diff -ruN a/src/main.c b/src/main.c
  		return exit_status - 1;
  	}
  
-@@ -298,6 +306,35 @@
- 	return flex_main (argc, argv);
+@@ -317,6 +325,35 @@
+ 	return slash != NULL ? slash + 1 : env.headerfilename;
  }
  
 +#ifdef _WIN32
@@ -453,9 +453,9 @@ diff -ruN a/src/main.c b/src/main.c
  /* Set up the output filter chain. */
  
  void initialize_output_filters(void)
-@@ -318,7 +355,11 @@
- 
- 	output_chain = filter_create_int(NULL, filter_tee_header, env.headerfilename);
+@@ -349,7 +386,11 @@
+ 	output_chain = filter_create_int(NULL, filter_tee_header,
+ 					 cxx_header_file () ? NULL : env.headerfilename);
  	if ( !(m4 = getenv("M4"))) {
 +#ifdef _WIN32
 +		m4 = default_m4 ();
@@ -465,7 +465,7 @@ diff -ruN a/src/main.c b/src/main.c
  	}
  	filter_create_ext(output_chain, m4, "-P", (char *) 0);
  	filter_create_int(output_chain, filter_fix_linedirs, NULL);
-@@ -1272,7 +1313,7 @@
+@@ -1305,7 +1346,7 @@
  			snprintf (tablesfilename, nbytes, tablesfile_template, ctrl.prefix);
  		}
  
