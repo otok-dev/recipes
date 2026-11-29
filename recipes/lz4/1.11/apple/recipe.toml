@@ -5,13 +5,15 @@ api = 1
 library = "lz4"
 name = "lz4"
 version = "1.11.1"
-revision = 2
+revision = 3
 license = "BSD-2-Clause"
 license-files = ["lib/LICENSE"]
 homepage = "https://lz4.org"
 description = "LZ4, an extremely fast lossless compression library."
 keywords = ["compression", "lz4"]
 linkage = ["static"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
 
 [source]
 git = "https://github.com/lz4/lz4"
