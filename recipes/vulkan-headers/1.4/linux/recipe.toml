@@ -1,0 +1,31 @@
+# The otok recipe of the Vulkan headers (https://github.com/otok-dev/otok): Vulkan-Headers for Linux, from the release tag;
+# the C headers of the Vulkan API and of Vulkan Video, and Vulkan-Hpp's C++ headers, without the loader, which programs
+# load from the system (libvulkan, vulkan-1.dll).
+[recipe]
+api = 1
+library = "vulkan-headers"
+name = "vulkan-headers"
+version = "1.4.369"
+revision = 1
+license = "Apache-2.0 OR MIT"
+license-files = ["LICENSES/Apache-2.0.txt", "LICENSES/MIT.txt"]
+homepage = "https://github.com/KhronosGroup/Vulkan-Headers"
+description = "The Vulkan headers: the C API of Vulkan and Vulkan Video (vulkan/vulkan.h), and Vulkan-Hpp's C++ bindings (vulkan/vulkan.hpp)."
+keywords = ["vulkan", "graphics", "gpu", "headers", "header-only"]
+
+[source]
+git = "https://github.com/KhronosGroup/Vulkan-Headers"
+commit = "d277a0a3cda9c682708c93279f0c72cd6b0ae3f3"
+tag = "v1.4.369"
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]
+
+[[product]]
+name = "VulkanHeaders"
+libraries = []
+
+# the CMake names of the library (recipe-toml.md 11.4): Vulkan-Headers' own package
+[cmake.VulkanHeaders]
+targets = { "Vulkan::Headers" = "VulkanHeaders" }
