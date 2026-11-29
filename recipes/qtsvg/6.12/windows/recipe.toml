@@ -1,0 +1,46 @@
+# The otok recipe of Qt SVG (https://github.com/otok-dev/otok): qtsvg for Windows, from the release archive, with MSVC;
+# built against qtbase's tree and delivered as its own tree (recipe-toml.md 3.2) laid over it in the group Qt: Qt6::Svg,
+# Qt6::SvgWidgets and the svg image and icon engine plugins. zlib of otok's recipe (compressed .svgz), static inside its
+# DLLs.
+[recipe]
+api = 1
+library = "qtsvg"
+name = "qtsvg"
+version = "6.12.0"
+revision = 1
+# Qt's own code, with the part of qsvghandler.cpp under the license of the USC Information Sciences Institute
+license = "(LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND HPND-sell-variant"
+license-files = [
+    "LICENSES/LGPL-3.0-only.txt", "LICENSES/GPL-2.0-only.txt", "LICENSES/GPL-3.0-only.txt",
+    "LICENSES/HPND-sell-variant.txt",
+]
+homepage = "https://www.qt.io"
+description = "Qt SVG: rendering of SVG 1.2 Tiny files and data (QSvgRenderer, QSvgWidget, QSvgGenerator), and the svg image and icon engine plugins."
+keywords = ["qt", "svg", "vector", "graphics"]
+linkage = ["dynamic"]
+# Qt 6 is C++17 at least
+cxx-standard = ">= 17"
+consumer = "tree"
+tree-group = "Qt"
+
+[source]
+url = "https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtsvg-everywhere-src-6.12.0.tar.xz"
+sha256 = "e4ab39534ec97987b1b9b60ef7f4d3253d5912a69f8c713a01753174a4029331"
+
+[platforms]
+supported = ["windows"]
+build-on = ["windows/msvc"]
+
+# Qt's modules are built against the qtbase of their own version
+[deps.qtbase]
+version = "~> 6.12.0"
+default-recipe = "apotocki/qtbase"
+
+[deps.zlib]
+version = ">= 1.2"
+default-recipe = "apotocki/zlib"
+linkage = "static"
+
+[toolchains]
+cmake = { version = ">= 3.22", default-recipe = "apotocki/cmake" }
+ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
