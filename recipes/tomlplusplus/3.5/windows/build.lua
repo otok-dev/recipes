@@ -9,7 +9,7 @@ function build(slice, options, deps)
         return { libraries = {}, headers = p .. "/include" }
     end
     otok.copy(slice.recipe .. "/CMakeLists.txt", slice.source .. "/CMakeLists.txt")
-    otok.cmake{}
+    otok.cmake{ defines = { TOMLPP_VERSION = slice.version } }
     local config = "#ifndef TOML_HEADER_ONLY\n#define TOML_HEADER_ONLY 0\n#endif\n"
     if slice.linkage == "dynamic" then config = config .. "#ifndef TOML_SHARED_LIB\n#define TOML_SHARED_LIB 1\n#endif\n" end
     local header = p .. "/include/toml++/impl/preprocessor.hpp"
