@@ -112,6 +112,10 @@ function build(slice, options, deps)
         FEATURE_system_zlib = true, FEATURE_system_png = true, FEATURE_system_jpeg = true,
         FEATURE_system_freetype = true, FEATURE_fontconfig = true, FEATURE_system_harfbuzz = true, FEATURE_system_pcre2 = true,
         FEATURE_xcb = true, FEATURE_xkbcommon = true, FEATURE_opengl = true, FEATURE_egl = true,
+        -- libGL.so.1 of the module gl, which every GLVND system has: CMake's FindOpenGL takes GLVND's libOpenGL.so.0
+        -- instead where its development files are (libopengl-dev), and the tree would load what not every machine has
+        -- (Qt keeps the choice for its other modules, QtBuildInternalsExtra.cmake)
+        OpenGL_GL_PREFERENCE = "LEGACY",
         -- D-Bus by libdbus-1.so.3 loaded at run time (where there is none, no D-Bus), as Qt does without libdbus's headers:
         -- the tray of StatusNotifierItem, portals, global menus, the accessibility bridge of AT-SPI
         FEATURE_dbus = true, FEATURE_dbus_linked = false, FEATURE_accessibility_atspi_bridge = true,
