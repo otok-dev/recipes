@@ -1,0 +1,40 @@
+# The otok recipe of Python (https://github.com/otok-dev/otok): the python program for the build scripts of other
+# recipes, which name it as their toolchain (`python = { default-recipe = "apotocki/python" }`), on Windows: the
+# embeddable package of python.org of the build machine (a resource per architecture, fetched on that machine only),
+# laid out as an installation (Lib/, no ._pth). It has no pip packages: the standard library only. The source archive
+# carries the license. 3.12.10 is the last 3.12 release that python.org publishes Windows binaries for; the later
+# security releases have none. The version for projects whose packages have no wheels for 3.14 (torch 2.3).
+[recipe]
+api = 1
+library = "python"
+name = "python"
+version = "3.12.10"
+revision = 1
+license = "PSF-2.0"
+license-files = ["LICENSE"]
+homepage = "https://www.python.org"
+description = "Python, the interpreter, prebuilt for the build machine: python.org's embeddable package on Windows."
+keywords = ["python", "interpreter", "tool"]
+
+[tool]
+programs = ["python"]
+
+[source]
+url = "https://www.python.org/ftp/python/3.12.10/Python-3.12.10.tar.xz"
+sha256 = "07ab697474595e06f06647417d3c7fa97ded07afc1a7e4454c5639919b46eaea"
+
+[[resource]]
+name = "windows_x86_64"
+url = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip"
+sha256 = "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
+when = { host = ["windows-x86_64"] }
+
+[[resource]]
+name = "windows_arm64"
+url = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-arm64.zip"
+sha256 = "3065efc3d382d1cda66757ac71ade11904fa6e350f5a97eb74811acd71ba5532"
+when = { host = ["windows-arm64"] }
+
+[platforms]
+supported = ["windows"]
+build-on = ["windows/msvc", "windows/clang-cl"]
