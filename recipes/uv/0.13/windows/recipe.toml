@@ -1,0 +1,38 @@
+# The otok recipe of uv (https://github.com/otok-dev/otok): the uv program for the builds and scripts of other recipes
+# and of projects that pin their Python packages (`[tool-deps.uv]` in otok.toml), on Windows: Astral's release binaries
+# of the build machine (a resource per architecture, fetched on that machine only); the source archive carries the
+# licenses.
+[recipe]
+api = 1
+library = "uv"
+name = "uv"
+version = "0.13.9"
+revision = 1
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+homepage = "https://docs.astral.sh/uv"
+description = "uv, the Python package and project manager, as Astral releases it."
+keywords = ["python", "packages", "tool"]
+
+[tool]
+programs = ["uv", "uvx"]
+
+[source]
+url = "https://github.com/astral-sh/uv/releases/download/0.13.9/source.tar.gz"
+sha256 = "9ff3b8467058929c25c6be93805dd14f1ba7f35013edc8146643af0b015231c5"
+
+[[resource]]
+name = "windows_x86_64"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-pc-windows-msvc.zip"
+sha256 = "edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb"
+when = { host = ["windows-x86_64"] }
+
+[[resource]]
+name = "windows_arm64"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-aarch64-pc-windows-msvc.zip"
+sha256 = "72eed595983a4d7d22d79f21065b0f4479cc7e5c7a89104bb410c8f47559a878"
+when = { host = ["windows-arm64"] }
+
+[platforms]
+supported = ["windows"]
+build-on = ["windows/msvc", "windows/clang-cl"]
