@@ -1,0 +1,38 @@
+# The otok recipe of mpdecimal (https://github.com/otok-dev/otok): libmpdec, the correctly-rounded decimal arithmetic
+# library behind Python's decimal module, for every Apple platform, from the release archive, with its own configure;
+# static. Only the C library: libmpdec++ is not built.
+[recipe]
+api = 1
+library = "mpdecimal"
+name = "mpdecimal"
+version = "4.0.0"
+revision = 1
+license = "BSD-2-Clause"
+license-files = ["COPYRIGHT.txt"]
+homepage = "https://www.bytereef.org/mpdecimal/"
+description = "libmpdec, a fast arbitrary precision decimal floating point library, the basis of Python's decimal module."
+keywords = ["decimal", "arithmetic", "ieee-754"]
+linkage = ["static"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
+
+[source]
+url = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.0.tar.gz"
+sha256 = "942445c3245b22730fd41a67a7c5c231d11cb1b9936b9c0f76334fb7d0b4468c"
+
+[platforms]
+supported = ["ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim"]
+build-on = ["macos/xcode"]
+
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+
+[[product]]
+name = "MPDecimal"
+libraries = ["mpdec"]
+apple = { privacy-manifest = "none" }
+
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.MPDecimal]
+targets = { "MPDecimal::MPDecimal" = "MPDecimal" }
