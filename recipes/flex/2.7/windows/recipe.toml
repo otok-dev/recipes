@@ -7,7 +7,7 @@
 api = 1
 library = "flex"
 name = "flex"
-version = "2.7.13"
+version = "2.7.14"
 revision = 1
 # the m4 beside the program: GPL-3.0-or-later (COPYING-m4, the COPYING of GNU M4 1.4.21); PCRE2 linked into the program
 # (LICENCE-pcre2.md, the LICENCE.md of PCRE2 10.49)
@@ -22,8 +22,8 @@ keywords = ["lexer", "parser", "generator", "tool"]
 programs = ["flex"]
 
 [source]
-url = "https://github.com/westes/flex/releases/download/v2.7.13/flex-2.7.13.tar.gz"
-sha256 = "f4bf0b01ab663e38051c66b84418138ed6b8b1f84262d655703f710cc0bfa549"
+url = "https://github.com/westes/flex/releases/download/v2.7.14/flex-2.7.14.tar.gz"
+sha256 = "54dac3d7ae3852a0eb863e28beb14d7e9125b53c830dd4d60b1e5b42c62d9acc"
 patches = ["patches/0001-windows-filters.patch"]
 
 [platforms]
