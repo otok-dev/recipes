@@ -31,6 +31,11 @@ sha256 = "e4ab39534ec97987b1b9b60ef7f4d3253d5912a69f8c713a01753174a4029331"
 supported = ["linux"]
 build-on = ["linux/gcc", "linux/clang"]
 
+# The system's OpenGL, which Qt Gui loads (libGL.so.1) and Qt SVG's libraries may record as needed (clang's link of
+# Qt's targets does not drop it, as GCC's --as-needed does): the interface of the system, not a library of otok's.
+[tree]
+link = { libraries = ["GL"] }
+
 # Qt's modules are built against the qtbase of their own version
 [deps.qtbase]
 version = "~> 6.12.0"
