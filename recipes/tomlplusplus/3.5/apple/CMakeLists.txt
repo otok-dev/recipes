@@ -6,6 +6,10 @@ project(tomlplusplus VERSION ${TOMLPP_VERSION} LANGUAGES CXX)
 add_library(tomlplusplus src/toml.cpp)
 target_include_directories(tomlplusplus PRIVATE include)
 target_compile_definitions(tomlplusplus PRIVATE TOML_HEADER_ONLY=0)
+if(TOMLPP_NO_FLOAT_CHARCONV)
+    # set by build.lua for visionOS, whose SDKs mark floating-point std::from_chars unavailable
+    target_compile_definitions(tomlplusplus PRIVATE TOML_FLOAT_CHARCONV=0)
+endif()
 if(BUILD_SHARED_LIBS)
     # TOML_SHARED_LIB: dllexport on Windows, default visibility of the exported classes and functions elsewhere
     target_compile_definitions(tomlplusplus PRIVATE TOML_SHARED_LIB=1)
