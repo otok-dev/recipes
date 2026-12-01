@@ -11,6 +11,9 @@ license-files = ["LICENSE.txt"]
 homepage = "https://www.openssl.org"
 description = "OpenSSL (libssl, libcrypto), built from source."
 keywords = ["tls", "crypto"]
+# static (libssl.a, libcrypto.a, the default) or dynamic (libssl and libcrypto as dylibs, each in its framework):
+# a dynamic library's dependents share one copy of libcrypto instead of each keeping its own
+linkage = ["static", "dynamic"]
 
 [source]
 git = "https://github.com/openssl/openssl"

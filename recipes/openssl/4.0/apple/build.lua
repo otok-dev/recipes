@@ -4,7 +4,9 @@ function build(slice, options, deps)
     local t = slice.toolchain
     otok.copy(slice.recipe .. "/Configurations/60-otok.conf", slice.source .. "/Configurations/60-otok.conf")
 
-    local configure = { slice.toolchains.perl, slice.source .. "/Configure", "otok-" .. slice.vars.openssl_os .. "-" .. slice.arch, "no-shared",
+    local static = slice.linkage == "static"
+
+    local configure = { slice.toolchains.perl, slice.source .. "/Configure", "otok-" .. slice.vars.openssl_os .. "-" .. slice.arch, static and "no-shared" or "shared",
         "no-tests", "--prefix=" .. slice.prefix, "--openssldir=/etc/ssl", "--libdir=lib",
         "CC=" .. t.cc, "CFLAGS=" .. table.concat(t.cflags, " ") .. " -Wall", "AR=" .. t.ar, "RANLIB=" .. t.ranlib }
     if options["no-deprecated"] then table.insert(configure, "no-deprecated") end
@@ -27,8 +29,8 @@ function build(slice, options, deps)
     otok.write(slice.prefix .. "/module.modulemap", table.concat(module, "\n"))
     return {
         libraries = {
-            ssl = slice.prefix .. "/lib/libssl.a",
-            crypto = slice.prefix .. "/lib/libcrypto.a",
+            ssl = slice.prefix .. (static and "/lib/libssl.a" or "/lib/libssl.3.dylib"),
+            crypto = slice.prefix .. (static and "/lib/libcrypto.a" or "/lib/libcrypto.3.dylib"),
         },
         headers = slice.prefix .. "/include",
         module_map = slice.prefix .. "/module.modulemap",
