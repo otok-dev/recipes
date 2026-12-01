@@ -4,8 +4,8 @@
 api = 1
 library = "openssl"
 name = "openssl"
-version = "3.5.9"
-revision = 3
+version = "3.5.10"
+revision = 1
 license = "Apache-2.0"
 license-files = ["LICENSE.txt"]
 homepage = "https://www.openssl.org"
@@ -17,8 +17,8 @@ linkage = ["static", "dynamic"]
 
 [source]
 git = "https://github.com/openssl/openssl"
-commit = "45e844fa2a14ec92d146bd8f5778ac130b6625fb"
-tag = "openssl-3.5.9"
+commit = "938b2b47eb2a7c2d12fd0f23aa14b560249883ca"
+tag = "openssl-3.5.10"
 
 [platforms]
 supported = ["ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim"]
