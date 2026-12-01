@@ -32,3 +32,7 @@ name = "FFI"
 libraries = ["ffi"]
 apple = { privacy-manifest = "none" }
 
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.FFI]
+targets = { "FFI::FFI" = "FFI" }
