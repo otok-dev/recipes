@@ -1,0 +1,34 @@
+# The otok recipe of libffi (https://github.com/otok-dev/otok): the foreign function interface library for every Apple
+# platform, from the release archive, with its own configure; static. Python's _ctypes needs it (the iOS build of
+# CPython takes it as a dependency of its own).
+[recipe]
+api = 1
+library = "libffi"
+name = "libffi"
+version = "3.4.7"
+revision = 1
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-BUILDTOOLS"]
+homepage = "https://sourceware.org/libffi/"
+description = "libffi, a portable foreign function interface library: calls of functions whose types are known at run time."
+keywords = ["ffi", "foreign-function-interface", "ctypes"]
+linkage = ["static"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
+
+[source]
+url = "https://github.com/libffi/libffi/releases/download/v3.4.7/libffi-3.4.7.tar.gz"
+sha256 = "138607dee268bdecf374adf9144c00e839e38541f75f24a1fcf18b78fda48b2d"
+
+[platforms]
+supported = ["ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim"]
+build-on = ["macos/xcode"]
+
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+
+[[product]]
+name = "FFI"
+libraries = ["ffi"]
+apple = { privacy-manifest = "none" }
+
