@@ -31,9 +31,14 @@ end
 function build(slice, options, deps)
     local includes = slice.build .. "/otok-dependencies.cmake"
     otok.write(includes, dependency_targets(slice, deps))
+    -- Qt's targets name the system libraries of Qt Gui's interface (libGL, libxkbcommon, xcb, ...), and clang's default
+    -- link records every one of them as needed, though Qt SVG uses none; the tree would then load what the check does
+    -- not know. --as-needed records only what the library uses, as GCC's default does.
+    local as_needed = "-Wl,--as-needed"
     otok.cmake{ defines = {
         CMAKE_PROJECT_TOP_LEVEL_INCLUDES = cmake_path(includes),
         QT_BUILD_EXAMPLES = false, QT_BUILD_TESTS = false, QT_BUILD_BENCHMARKS = false, QT_GENERATE_SBOM = false,
+        CMAKE_SHARED_LINKER_FLAGS = as_needed, CMAKE_MODULE_LINKER_FLAGS = as_needed, CMAKE_EXE_LINKER_FLAGS = as_needed,
     } }
     return { tree = slice.prefix }
 end
