@@ -1,0 +1,32 @@
+# The otok recipe of LLVM (https://github.com/otok-dev/otok): libclang, the C interface of Clang's parser, with the
+# clang program and Clang's builtin headers, for the tools of projects that parse C and C++ through it (the Python
+# bindings `clang.cindex`), on macOS: LLVM's release binaries (for Apple silicon only: LLVM publishes none for Intel
+# Macs), of which only those files go into the prefix. The source archive carries the licenses.
+[recipe]
+api = 1
+library = "llvm"
+name = "llvm"
+version = "22.1.8"
+revision = 1
+license = "Apache-2.0 WITH LLVM-exception"
+license-files = ["llvm/LICENSE.TXT", "clang/LICENSE.TXT"]
+homepage = "https://llvm.org"
+description = "libclang and the clang program of LLVM's release binaries, with Clang's builtin headers."
+keywords = ["clang", "libclang", "llvm", "cpp", "parser", "tool"]
+
+[tool]
+programs = ["clang"]
+
+[source]
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/llvm-project-22.1.8.src.tar.xz"
+sha256 = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888"
+
+[[resource]]
+name = "macos_arm64"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-macOS-ARM64.tar.xz"
+sha256 = "f260f4f7c0d430828a81ae8a3826a1d63fc0963ec2459489308cc23b1f7eab4f"
+when = { host = ["macos-arm64"] }
+
+[platforms]
+supported = ["macosx"]
+build-on = ["macos/xcode"]

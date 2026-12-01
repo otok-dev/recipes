@@ -1,0 +1,41 @@
+# The otok recipe of LLVM (https://github.com/otok-dev/otok): libclang, the C interface of Clang's parser, with the
+# clang program and Clang's builtin headers, for the tools of projects that parse C and C++ through it (the Python
+# bindings `clang.cindex`), on Linux: LLVM's release binaries of the build machine (a resource per architecture,
+# fetched on that machine only; for glibc: none on a machine of musl), of which only those files go into the prefix.
+# The source archive carries the licenses.
+[recipe]
+api = 1
+library = "llvm"
+name = "llvm"
+version = "22.1.8"
+revision = 1
+license = "Apache-2.0 WITH LLVM-exception"
+license-files = ["llvm/LICENSE.TXT", "clang/LICENSE.TXT"]
+homepage = "https://llvm.org"
+description = "libclang and the clang program of LLVM's release binaries, with Clang's builtin headers."
+keywords = ["clang", "libclang", "llvm", "cpp", "parser", "tool"]
+
+[tool]
+programs = ["clang"]
+# the release binaries load the system's zlib (libz.so.1), which every glibc distribution has
+link = { libraries = ["z"] }
+
+[source]
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/llvm-project-22.1.8.src.tar.xz"
+sha256 = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888"
+
+[[resource]]
+name = "linux_x86_64"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-Linux-X64.tar.xz"
+sha256 = "df0e1ecf16caf3489a272a5eea4eec9b0d82878f6477fa309504f918a0006384"
+when = { host = ["linux-x86_64"] }
+
+[[resource]]
+name = "linux_arm64"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-Linux-ARM64.tar.xz"
+sha256 = "805efad2bb91cb4967fa569e0881d10c0f69c04461cf671cccbae19f547acc34"
+when = { host = ["linux-arm64"] }
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]

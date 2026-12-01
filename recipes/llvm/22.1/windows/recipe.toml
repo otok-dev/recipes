@@ -1,0 +1,38 @@
+# The otok recipe of LLVM (https://github.com/otok-dev/otok): libclang, the C interface of Clang's parser, with the
+# clang program and Clang's builtin headers, for the tools of projects that parse C and C++ through it (the Python
+# bindings `clang.cindex`), on Windows: LLVM's release binaries of the build machine (a resource per architecture,
+# fetched on that machine only), of which only those files go into the prefix. The source archive carries the licenses.
+[recipe]
+api = 1
+library = "llvm"
+name = "llvm"
+version = "22.1.8"
+revision = 1
+license = "Apache-2.0 WITH LLVM-exception"
+license-files = ["llvm/LICENSE.TXT", "clang/LICENSE.TXT"]
+homepage = "https://llvm.org"
+description = "libclang and the clang program of LLVM's release binaries, with Clang's builtin headers."
+keywords = ["clang", "libclang", "llvm", "cpp", "parser", "tool"]
+
+[tool]
+programs = ["clang"]
+
+[source]
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/llvm-project-22.1.8.src.tar.xz"
+sha256 = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888"
+
+[[resource]]
+name = "windows_x86_64"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/clang+llvm-22.1.8-x86_64-pc-windows-msvc.tar.xz"
+sha256 = "d96c2cc1736f4eb7fa43cb9bbdf56d93551a9ae0a9aadb9c99c3c3b2b712a234"
+when = { host = ["windows-x86_64"] }
+
+[[resource]]
+name = "windows_arm64"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/clang+llvm-22.1.8-aarch64-pc-windows-msvc.tar.xz"
+sha256 = "de718c58ebbc5f61d58c17b90457fcf42983bc2c4a4aba3e010d108713bfd7f1"
+when = { host = ["windows-arm64"] }
+
+[platforms]
+supported = ["windows"]
+build-on = ["windows/msvc", "windows/clang-cl"]
