@@ -1,0 +1,36 @@
+# The otok recipe of Tcl and Tk (https://github.com/otok-dev/otok) for macOS: both from their release archives, built
+# with their unix/configure, Tk for Aqua (Cocoa), not X11; delivered as their installation (recipe-toml.md 3.2):
+# tclsh and wish, libtcl8.6.dylib and libtk8.6.dylib with `@rpath/` install names and their stub libraries, the
+# headers, the script libraries lib/tcl8.6 and lib/tk8.6 and their pkg-config files. One recipe for both, since Tk builds
+# against the source tree of Tcl, not an installation of it. zlib of the SDK, as otok's other Apple recipes take it.
+[recipe]
+api = 1
+library = "tcl-tk"
+name = "tcl-tk"
+version = "8.6.18"
+revision = 1
+license = "TCL"
+license-files = ["license.terms", { recipe = "tk-license.terms" }]
+homepage = "https://www.tcl-lang.org"
+description = "Tcl, the scripting language, and Tk, its GUI toolkit: tclsh, wish, their libraries and script libraries."
+keywords = ["tcl", "tk", "gui", "scripting", "tkinter"]
+linkage = ["dynamic"]
+consumer = "tree"
+
+[source]
+url = "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tcl8.6.18-src.tar.gz"
+sha256 = "14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e"
+
+# Tk, built beside Tcl
+[[resource]]
+name = "tk"
+url = "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tk8.6.18-src.tar.gz"
+sha256 = "95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c"
+dest = "tk"
+
+[platforms]
+supported = ["macosx"]
+build-on = ["macos/xcode"]
+
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }

@@ -1,0 +1,42 @@
+# The otok recipe of Tcl and Tk (https://github.com/otok-dev/otok) for Windows: both from their release archives, built
+# with their win/makefile.vc by nmake with MSVC, as Python's PCbuild builds them for tkinter; delivered as their
+# installation (recipe-toml.md 3.2): tclsh and wish, the DLLs and import libraries, the headers, and the script
+# libraries lib/tcl8.6 and lib/tk8.6, which the DLLs find beside themselves at run time. One recipe for both, since Tk
+# builds against the source tree of Tcl, not an installation of it. zlib of otok, static inside the Tcl DLL, instead of
+# the prebuilt zlib1.dll of Tcl's archive. Both configurations in one tree (the debug files with the suffix g).
+[recipe]
+api = 1
+library = "tcl-tk"
+name = "tcl-tk"
+version = "8.6.18"
+revision = 1
+license = "TCL"
+license-files = ["license.terms", { recipe = "tk-license.terms" }]
+homepage = "https://www.tcl-lang.org"
+description = "Tcl, the scripting language, and Tk, its GUI toolkit: tclsh, wish, their libraries and script libraries."
+keywords = ["tcl", "tk", "gui", "scripting", "tkinter"]
+linkage = ["dynamic"]
+consumer = "tree"
+
+[source]
+url = "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tcl8.6.18-src.tar.gz"
+sha256 = "14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e"
+
+# Tk, built in the source tree beside Tcl's
+[[resource]]
+name = "tk"
+url = "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tk8.6.18-src.tar.gz"
+sha256 = "95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c"
+dest = "tk"
+
+[platforms]
+supported = ["windows"]
+build-on = ["windows/msvc"]
+# x64 alone: the installation runs the tclsh it built (message catalogs, time zone data), which a cross build for arm64
+# would need built for the build machine too
+architectures = { windows = ["x86_64"] }
+
+[deps.zlib]
+version = ">= 1.2"
+default-recipe = "apotocki/zlib"
+linkage = "static"
