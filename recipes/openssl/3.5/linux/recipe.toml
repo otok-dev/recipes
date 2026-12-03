@@ -1,0 +1,46 @@
+# The otok recipe of OpenSSL (https://github.com/otok-dev/otok): libssl and libcrypto for Linux, from the release
+# tag, with OpenSSL's own Configure targets (linux-x86_64, linux-aarch64) and the slice's compiler; static or dynamic.
+[recipe]
+api = 1
+library = "openssl"
+name = "openssl"
+version = "3.5.10"
+revision = 1
+license = "Apache-2.0"
+license-files = ["LICENSE.txt"]
+homepage = "https://www.openssl.org"
+description = "OpenSSL (libssl, libcrypto), built from source."
+keywords = ["tls", "crypto"]
+linkage = ["static", "dynamic"]
+
+[source]
+git = "https://github.com/openssl/openssl"
+commit = "938b2b47eb2a7c2d12fd0f23aa14b560249883ca"
+tag = "openssl-3.5.10"
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]
+
+[options.no-deprecated]
+type = "bool"
+default = false
+doc = "Configure with no-deprecated: removes the deprecated APIs."
+
+[[product]]
+name = "OpenSSL"
+libraries = ["ssl", "crypto"]
+headers = "crypto"
+# what a static libcrypto calls (Configure's ex_libs of the linux targets)
+link = { libraries = ["dl", "pthread"] }
+defines = [{ define = "OPENSSL_NO_DEPRECATED", when = { option = "no-deprecated" } }]
+
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+perl = { version = ">= 5.30", default-recipe = "apotocki/perl" }
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.OpenSSL]
+targets = { "OpenSSL::{SSL,Crypto}" = "OpenSSL" }
+components = { SSL = "OpenSSL", Crypto = "OpenSSL" }
+variables = { OPENSSL_SSL_LIBRARY = "OpenSSL", OPENSSL_CRYPTO_LIBRARY = "OpenSSL", OPENSSL_INCLUDE_DIR = { include = "OpenSSL" } }
