@@ -1,12 +1,12 @@
 # The otok recipe of Ninja (https://github.com/otok-dev/otok): the ninja program for the builds of other recipes, which
-# name it as their toolchain (`ninja = { default-recipe = "apotocki/ninja" }`). Bootstrapped by its configure.py with the
-# machine's compiler, so it needs no ninja or CMake of its own.
+# name it as their toolchain (`ninja = { default-recipe = "apotocki/ninja" }`). Built by its own CMake build with the
+# generator Unix Makefiles and make: not by configure.py, which needs Python, whose build from source needs Ninja.
 [recipe]
 api = 1
 library = "ninja"
 name = "ninja"
 version = "1.13.2"
-revision = 2
+revision = 3
 license = "Apache-2.0"
 license-files = ["COPYING"]
 homepage = "https://ninja-build.org"
@@ -26,4 +26,5 @@ supported = ["macosx"]
 build-on = ["macos/xcode"]
 
 [toolchains]
-python = { version = ">= 3.6", default-recipe = "apotocki/python" }
+cmake = { version = ">= 3.15", default-recipe = "apotocki/cmake" }
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }

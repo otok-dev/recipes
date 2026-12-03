@@ -1,7 +1,6 @@
--- configure.py --bootstrap compiles ninja with the slice's C++ compiler and leaves it in the working directory.
+-- Ninja's own CMake build with make (the generator Unix Makefiles: no ninja yet), without its tests (they fetch
+-- GoogleTest) or re2c (the generated lexers come with the source), installed as bin/ninja.
 function build(slice, options, deps)
-    otok.run({ slice.toolchains.python, "configure.py", "--bootstrap" }, { cwd = slice.source, env = { CXX = slice.toolchain.cxx } })
-    local program = slice.prefix .. "/bin/ninja"
-    otok.copy(slice.source .. "/ninja", program)
-    return { programs = { ninja = program } }
+    otok.cmake{ generator = "Unix Makefiles", defines = { BUILD_TESTING = false } }
+    return { programs = { ninja = slice.prefix .. "/bin/ninja" } }
 end
