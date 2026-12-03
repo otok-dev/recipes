@@ -1,0 +1,35 @@
+# The otok recipe of libffi (https://github.com/otok-dev/otok): the foreign function interface library for Linux, from
+# the release archive, with its own configure; static or dynamic. Python's _ctypes needs it.
+[recipe]
+api = 1
+library = "libffi"
+name = "libffi"
+version = "3.4.7"
+revision = 1
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-BUILDTOOLS"]
+homepage = "https://sourceware.org/libffi/"
+description = "libffi, a portable foreign function interface library: calls of functions whose types are known at run time."
+keywords = ["ffi", "foreign-function-interface", "ctypes"]
+linkage = ["static", "dynamic"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
+
+[source]
+url = "https://github.com/libffi/libffi/releases/download/v3.4.7/libffi-3.4.7.tar.gz"
+sha256 = "138607dee268bdecf374adf9144c00e839e38541f75f24a1fcf18b78fda48b2d"
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]
+
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+
+[[product]]
+name = "FFI"
+libraries = ["ffi"]
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.FFI]
+targets = { "FFI::FFI" = "FFI" }
