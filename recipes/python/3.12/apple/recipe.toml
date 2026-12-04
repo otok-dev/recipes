@@ -1,0 +1,97 @@
+# The otok recipe of Python (https://github.com/otok-dev/otok): the python program for the build scripts of other
+# recipes, which name it as their toolchain (`python = { default-recipe = "apotocki/python" }`), on macOS: built from
+# the source archive with its configure and make, with bzip2, xz, SQLite, OpenSSL and libffi of otok's recipes and the
+# SDK's zlib, Tcl/Tk (Aqua) too with the option tkinter; or, with the option prebuilt, the install_only build of
+# python-build-standalone for the build machine. Laid out as an installation: bin/python3 beside lib/python3.12,
+# without pip: the standard library only. The version for projects whose packages have no wheels for 3.14.
+[recipe]
+api = 1
+library = "python"
+name = "python"
+version = "3.12.16"
+revision = 1
+license = "PSF-2.0"
+license-files = ["LICENSE"]
+homepage = "https://www.python.org"
+description = "Python, the interpreter, built from source for the build machine (or prebuilt by python-build-standalone)."
+keywords = ["python", "interpreter", "tool"]
+
+[tool]
+programs = ["python"]
+
+[source]
+url = "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz"
+sha256 = "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+
+[options.prebuilt]
+type = "bool"
+default = false
+doc = "The install_only build of python-build-standalone for the build machine instead of a build from source: minutes less, and Tcl/Tk with it."
+
+[options.tkinter]
+type = "bool"
+default = false
+doc = "Builds _tkinter with Tcl/Tk 8.6 (Aqua) of otok's recipe and puts Tcl's and Tk's script libraries beside it (a build from source; the prebuilt build has tkinter anyway)."
+
+[[resource]]
+name = "prebuilt_arm64"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-aarch64-apple-darwin-install_only.tar.gz"
+sha256 = "e956e60bc9465d577ef8062059aa05cd3a2665b4b8678a2ed24e432368330b8f"
+when = { option = "prebuilt", host = ["macos-arm64"] }
+
+[[resource]]
+name = "prebuilt_x86_64"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-apple-darwin-install_only.tar.gz"
+sha256 = "83f2922437e6d546d0fcdb8c11f150a8e52787e8d9ea8651b1974e20908eb1bc"
+when = { option = "prebuilt", host = ["macos-x86_64"] }
+
+[platforms]
+supported = ["macosx"]
+build-on = ["macos/xcode"]
+
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+
+# What the extension modules use, static inside them (a tool slice links its dependencies statically): OpenSSL in _ssl
+# and _hashlib, libffi in _ctypes; zlib is the SDK's
+[deps.bzip2]
+version = ">= 1.0.6"
+default-recipe = "apotocki/bzip2"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.lzma]
+version = ">= 5.2"
+default-recipe = "apotocki/lzma"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.sqlite]
+version = ">= 3.15.2"
+default-recipe = "apotocki/sqlite"
+linkage = "static"
+# _sqlite3 with enable_load_extension, as configure checks for it; FTS5, R*Tree and the math functions as CPython's
+# Windows build has them
+requires-options = { extensions = true, fts5 = true, rtree = true, math = true }
+when = { not = { option = "prebuilt" } }
+
+# CPython 3.12 is made for OpenSSL 3.0 and later 3.x
+[deps.openssl]
+version = "~> 3.0"
+default-recipe = "apotocki/openssl"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.libffi]
+version = ">= 3.3"
+default-recipe = "apotocki/libffi"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+# a tool dependency is static unless asked for dynamic, and Tcl/Tk builds dynamic libraries only: they go beside
+# _tkinter in the installation
+[deps.tcl-tk]
+version = "~> 8.6"
+default-recipe = "apotocki/tcl-tk"
+linkage = "dynamic"
+when = { option = "tkinter" }

@@ -1,0 +1,125 @@
+# The otok recipe of Python (https://github.com/otok-dev/otok): the python program for the build scripts of other
+# recipes, which name it as their toolchain (`python = { default-recipe = "apotocki/python" }`), on Linux: built from
+# the source archive with its configure and make, with zlib, bzip2, xz, SQLite, OpenSSL and libffi of otok's recipes,
+# Tcl/Tk too with the option tkinter; or, with the option prebuilt, the install_only build of python-build-standalone for
+# the build machine (glibc's, or musl's on Alpine). Laid out as an installation: bin/python3 beside lib/python3.12,
+# without pip: the standard library only. The version for projects whose packages have no wheels for 3.14.
+[recipe]
+api = 1
+library = "python"
+name = "python"
+version = "3.12.16"
+revision = 1
+license = "PSF-2.0"
+license-files = ["LICENSE"]
+homepage = "https://www.python.org"
+description = "Python, the interpreter, built from source for the build machine (or prebuilt by python-build-standalone)."
+keywords = ["python", "interpreter", "tool"]
+
+[tool]
+programs = ["python"]
+
+[source]
+url = "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz"
+sha256 = "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+
+[options.prebuilt]
+type = "bool"
+default = false
+doc = "The install_only build of python-build-standalone for the build machine instead of a build from source: minutes less, and Tcl/Tk with it."
+
+[options.tkinter]
+type = "bool"
+default = false
+doc = "Builds _tkinter with Tcl/Tk 8.6 of otok's recipe (the X11 development files of the machine, as Tk's recipe needs them) and puts Tcl and Tk beside it (a build from source; the prebuilt build has tkinter anyway)."
+
+[[resource]]
+name = "prebuilt_x86_64"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-unknown-linux-gnu-install_only.tar.gz"
+sha256 = "c2f87d4b4e8db3abddb0f116c6ccfc503d0cbdbb9ee8faacddad1b679ec12e99"
+when = { option = "prebuilt", host = ["linux-x86_64"] }
+
+[[resource]]
+name = "prebuilt_arm64"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-aarch64-unknown-linux-gnu-install_only.tar.gz"
+sha256 = "4792f81750282597fb2a3389fe18b945ed2ba6aad5e45ad406d122c58cb33081"
+when = { option = "prebuilt", host = ["linux-arm64"] }
+
+[[resource]]
+name = "prebuilt_x86_64_musl"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-unknown-linux-musl-install_only.tar.gz"
+sha256 = "4f38d67f42dd29535e49b0ccdd6bc25ac7748b2c4550de78d8879ea4076ee9b3"
+when = { option = "prebuilt", host = ["linux-x86_64-musl"] }
+
+[[resource]]
+name = "prebuilt_arm64_musl"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-aarch64-unknown-linux-musl-install_only.tar.gz"
+sha256 = "d92d39867d6f16d81876b683c088373e2a965407c2011ad9979ffb4859a8bdcb"
+when = { option = "prebuilt", host = ["linux-arm64-musl"] }
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]
+
+# Tk's libraries, beside _tkinter, load the machine's X11 and fonts
+[system]
+pkg-config = [{ module = "x11", when = { option = "tkinter" } }, { module = "xft", when = { option = "tkinter" } },
+    { module = "fontconfig", when = { option = "tkinter" } }, { module = "freetype2", when = { option = "tkinter" } }]
+packages = { debian = ["libx11-dev", "libxft-dev", "libfontconfig-dev", "libfreetype-dev"], fedora = [
+    "libX11-devel", "libXft-devel", "fontconfig-devel", "freetype-devel",
+], arch = ["libx11", "libxft", "fontconfig", "freetype2"], alpine = [
+    "libx11-dev", "libxft-dev", "fontconfig-dev", "freetype-dev",
+] }
+
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+
+# What the extension modules use, static inside them (a tool slice links its dependencies statically): OpenSSL in _ssl
+# and _hashlib, libffi in _ctypes
+[deps.zlib]
+version = ">= 1.2"
+default-recipe = "apotocki/zlib"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.bzip2]
+version = ">= 1.0.6"
+default-recipe = "apotocki/bzip2"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.lzma]
+version = ">= 5.2"
+default-recipe = "apotocki/lzma"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.sqlite]
+version = ">= 3.15.2"
+default-recipe = "apotocki/sqlite"
+linkage = "static"
+# _sqlite3 with enable_load_extension, as configure checks for it; FTS5, R*Tree and the math functions as CPython's
+# Windows build has them
+requires-options = { extensions = true, fts5 = true, rtree = true, math = true }
+when = { not = { option = "prebuilt" } }
+
+# CPython 3.12 is made for OpenSSL 3.0 and later 3.x
+[deps.openssl]
+version = "~> 3.0"
+default-recipe = "apotocki/openssl"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.libffi]
+version = ">= 3.3"
+default-recipe = "apotocki/libffi"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+# a tool dependency is static unless asked for dynamic, and Tcl/Tk builds dynamic libraries only: they go beside
+# _tkinter in the installation
+[deps.tcl-tk]
+version = "~> 8.6"
+default-recipe = "apotocki/tcl-tk"
+linkage = "dynamic"
+when = { option = "tkinter" }

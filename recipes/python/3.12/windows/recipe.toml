@@ -1,40 +1,99 @@
 # The otok recipe of Python (https://github.com/otok-dev/otok): the python program for the build scripts of other
-# recipes, which name it as their toolchain (`python = { default-recipe = "apotocki/python" }`), on Windows: the
-# embeddable package of python.org of the build machine (a resource per architecture, fetched on that machine only),
-# laid out as an installation (Lib/, no ._pth). It has no pip packages: the standard library only. The source archive
-# carries the license. 3.12.10 is the last 3.12 release that python.org publishes Windows binaries for; the later
-# security releases have none. The version for projects whose packages have no wheels for 3.14 (torch 2.3).
+# recipes, which name it as their toolchain (`python = { default-recipe = "apotocki/python" }`), on Windows: built from
+# the source archive with PCbuild and MSVC, with zlib, bzip2, xz, SQLite, OpenSSL and libffi of otok's recipes in place
+# of the externals CPython fetches, Tcl/Tk too with the option tkinter; or, with the option prebuilt, the install_only
+# build of python-build-standalone for the build machine. Laid out as an installation in bin/ (python.exe beside Lib/
+# and DLLs/), without pip: the standard library only. The version for projects whose packages have no wheels for 3.14.
 [recipe]
 api = 1
 library = "python"
 name = "python"
-version = "3.12.10"
+version = "3.12.16"
 revision = 1
 license = "PSF-2.0"
 license-files = ["LICENSE"]
 homepage = "https://www.python.org"
-description = "Python, the interpreter, prebuilt for the build machine: python.org's embeddable package on Windows."
+description = "Python, the interpreter, built from source for the build machine (or prebuilt by python-build-standalone)."
 keywords = ["python", "interpreter", "tool"]
 
 [tool]
 programs = ["python"]
 
 [source]
-url = "https://www.python.org/ftp/python/3.12.10/Python-3.12.10.tar.xz"
-sha256 = "07ab697474595e06f06647417d3c7fa97ded07afc1a7e4454c5639919b46eaea"
+url = "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz"
+sha256 = "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+
+[options.prebuilt]
+type = "bool"
+default = false
+doc = "The install_only build of python-build-standalone for the build machine instead of a build from source: no compiler, minutes less, and Tcl/Tk with it."
+
+[options.tkinter]
+type = "bool"
+default = false
+doc = "Builds _tkinter with Tcl/Tk 8.6 of otok's recipe and puts Tcl's and Tk's script libraries beside it (a build from source; the prebuilt build has tkinter anyway)."
 
 [[resource]]
-name = "windows_x86_64"
-url = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip"
-sha256 = "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
-when = { host = ["windows-x86_64"] }
+name = "prebuilt_x86_64"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-pc-windows-msvc-install_only.tar.gz"
+sha256 = "e23fe5b16926de1d81661b1a97352e89fb167549c55a6825796ccd0f32ec7f1b"
+when = { option = "prebuilt", host = ["windows-x86_64"] }
 
 [[resource]]
-name = "windows_arm64"
-url = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-arm64.zip"
-sha256 = "3065efc3d382d1cda66757ac71ade11904fa6e350f5a97eb74811acd71ba5532"
-when = { host = ["windows-arm64"] }
+name = "prebuilt_arm64"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-aarch64-pc-windows-msvc-install_only.tar.gz"
+sha256 = "7122bf62a0cf601527ba62e19ca715d64db86b269765da23937e9ac7f968f39c"
+when = { option = "prebuilt", host = ["windows-arm64"] }
 
 [platforms]
 supported = ["windows"]
-build-on = ["windows/msvc", "windows/clang-cl"]
+build-on = ["windows/msvc"]
+
+# What PCbuild would fetch as its externals, static inside python312.dll and the extension modules (a tool slice links
+# its dependencies statically): OpenSSL in _ssl and _hashlib, libffi in _ctypes
+[deps.zlib]
+version = ">= 1.2"
+default-recipe = "apotocki/zlib"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.bzip2]
+version = ">= 1.0.6"
+default-recipe = "apotocki/bzip2"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.lzma]
+version = ">= 5.2"
+default-recipe = "apotocki/lzma"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.sqlite]
+version = ">= 3.15.2"
+default-recipe = "apotocki/sqlite"
+linkage = "static"
+# what CPython's own sqlite3.vcxproj builds: _sqlite3 has enable_load_extension, FTS5, R*Tree and the math functions
+requires-options = { extensions = true, fts5 = true, rtree = true, math = true }
+when = { not = { option = "prebuilt" } }
+
+# CPython 3.12 is made for OpenSSL 3.0 and later 3.x
+[deps.openssl]
+version = "~> 3.0"
+default-recipe = "apotocki/openssl"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+[deps.libffi]
+version = ">= 3.3"
+default-recipe = "apotocki/libffi"
+linkage = "static"
+when = { not = { option = "prebuilt" } }
+
+# a tool dependency is static unless asked for dynamic, and Tcl/Tk builds dynamic libraries only: they go beside
+# _tkinter in the installation
+[deps.tcl-tk]
+version = "~> 8.6"
+default-recipe = "apotocki/tcl-tk"
+linkage = "dynamic"
+when = { option = "tkinter" }
