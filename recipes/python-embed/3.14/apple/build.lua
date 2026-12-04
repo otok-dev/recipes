@@ -11,9 +11,10 @@
 -- Python looks for.
 --
 -- Open:
---   - Static: the extension modules of the list below (_socket, _ssl, _hashlib, _ctypes, _decimal, _sqlite3, zlib, _bz2,
---     _lzma, _zstd) are built in from Modules/Setup.stdlib with configure's flags (Modules/Setup.local); the others of
---     the standard library are missing.
+--   - Static, not offered ([recipe] linkage is dynamic alone, whose products are the modules' frameworks): its branch
+--     below builds in the extension modules of its list (_socket, _ssl, _hashlib, _ctypes, _decimal, _sqlite3, zlib,
+--     _bz2, _lzma, _zstd) from Modules/Setup.stdlib with configure's flags (Modules/Setup.local); the others of the
+--     standard library are missing, and the products would need a condition on the linkage.
 --   - _sysconfigdata__<platform>.py stays out of the zip (it differs between the slices), so sysconfig has no variables.
 --   - The test modules (_testcapi and the like) are built and delivered, as upstream does.
 function build(slice, options, deps)

@@ -1,10 +1,10 @@
 # The otok recipe of Python as a library for embedding in an Apple app (https://github.com/otok-dev/otok): CPython 3.14
 # for the iOS devices and simulators, built from its sources with its own configure and make, as Apple/__main__.py of
-# the source tree does. Dynamic (`linkage = "dynamic"` in the project): libpython in a framework and every extension
-# module in a framework of its own (a product PythonModule_<name> each), as the App Store takes them and upstream's iOS
-# build makes them; tried in the simulator and on an iPhone. Static (libpython3.14.a, the target's default) builds but is
-# incomplete: only the modules of build.lua's list are built in. The standard library goes with it as python314.zip, a
-# file of the output's data/, which the app puts on sys.path.
+# the source tree does. Dynamic: libpython in a framework and every extension module in a framework of its own (a
+# product PythonModule_<name> each), as the App Store takes them and upstream's iOS build makes them; tried in the
+# simulator and on an iPhone. A static build (libpython3.14.a with the modules built in) is not offered: build.lua's
+# branch for it builds in only some of the modules. The standard library goes with it as python314.zip, a file of the
+# output's data/, which the app puts on sys.path.
 [recipe]
 api = 1
 library = "python-embed"
@@ -16,7 +16,8 @@ license-files = ["LICENSE"]
 homepage = "https://www.python.org"
 description = "CPython 3.14 as a library for an iOS app: libpython and the standard library, from its sources."
 keywords = ["python", "interpreter", "embedding", "ios"]
-linkage = ["static", "dynamic"]
+# dynamic only: the products of the extension modules are its frameworks (a static build has none of them)
+linkage = ["dynamic"]
 
 [source]
 url = "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz"
