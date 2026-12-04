@@ -1,0 +1,465 @@
+# The otok recipe of Python as a library for embedding in an Apple app (https://github.com/otok-dev/otok): CPython 3.14
+# for the iOS devices and simulators, built from its sources with its own configure and make, as Apple/__main__.py of
+# the source tree does. Dynamic (`linkage = "dynamic"` in the project): libpython in a framework and every extension
+# module in a framework of its own (a product PythonModule_<name> each), as the App Store takes them and upstream's iOS
+# build makes them; tried in the simulator and on an iPhone. Static (libpython3.14.a, the target's default) builds but is
+# incomplete: only the modules of build.lua's list are built in. The standard library goes with it as python314.zip, a
+# file of the output's data/, which the app puts on sys.path.
+[recipe]
+api = 1
+library = "python-embed"
+name = "python-embed"
+version = "3.14.10"
+revision = 3
+license = "PSF-2.0"
+license-files = ["LICENSE"]
+homepage = "https://www.python.org"
+description = "CPython 3.14 as a library for an iOS app: libpython and the standard library, from its sources."
+keywords = ["python", "interpreter", "embedding", "ios"]
+linkage = ["static", "dynamic"]
+
+[source]
+url = "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz"
+sha256 = "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
+
+[platforms]
+supported = ["ios", "iossim"]
+build-on = ["macos/xcode"]
+
+# the build machine's Python runs the cross build's tools (--with-build-python), the same version
+[toolchains]
+make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+python = { version = "~> 3.14.10", default-recipe = "apotocki/python" }
+
+# the libraries the extension modules use; the static ones of a static build (its link takes them from the product)
+[deps.libffi]
+default-recipe = "apotocki/libffi"
+version = "~> 3.4"
+[deps.mpdecimal]
+default-recipe = "apotocki/mpdecimal"
+version = "~> 4.0"
+[deps.openssl]
+default-recipe = "apotocki/openssl"
+version = "~> 3.5.9"
+[deps.bzip2]
+default-recipe = "apotocki/bzip2"
+version = "~> 1.0"
+[deps.lzma]
+default-recipe = "apotocki/lzma"
+version = "~> 5.8"
+[deps.zstd]
+default-recipe = "apotocki/zstd"
+version = "~> 1.5"
+
+# zlib and sqlite3 are the SDK's: the iOS SDK links both with -lz and -lsqlite3, as the upstream build does
+
+[[product]]
+name = "PythonEmbed"
+libraries = ["python"]
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+# BEGIN modules (generated from the build log: the extension modules of lib-dynload, one framework each)
+
+[[product]]
+name = "PythonModule_array"
+libraries = ["mod_array"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_asyncio"
+libraries = ["mod_asyncio"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_binascii"
+libraries = ["mod_binascii"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_bisect"
+libraries = ["mod_bisect"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_blake2"
+libraries = ["mod_blake2"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_bz2"
+libraries = ["mod_bz2"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_cmath"
+libraries = ["mod_cmath"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_codecs_cn"
+libraries = ["mod_codecs_cn"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_codecs_hk"
+libraries = ["mod_codecs_hk"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_codecs_iso2022"
+libraries = ["mod_codecs_iso2022"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_codecs_jp"
+libraries = ["mod_codecs_jp"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_codecs_kr"
+libraries = ["mod_codecs_kr"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_codecs_tw"
+libraries = ["mod_codecs_tw"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_csv"
+libraries = ["mod_csv"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_ctypes"
+libraries = ["mod_ctypes"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_ctypes_test"
+libraries = ["mod_ctypes_test"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_dbm"
+libraries = ["mod_dbm"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_decimal"
+libraries = ["mod_decimal"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_elementtree"
+libraries = ["mod_elementtree"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_fcntl"
+libraries = ["mod_fcntl"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_hashlib"
+libraries = ["mod_hashlib"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_heapq"
+libraries = ["mod_heapq"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_hmac"
+libraries = ["mod_hmac"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_interpchannels"
+libraries = ["mod_interpchannels"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_interpqueues"
+libraries = ["mod_interpqueues"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_interpreters"
+libraries = ["mod_interpreters"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_json"
+libraries = ["mod_json"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_lsprof"
+libraries = ["mod_lsprof"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_lzma"
+libraries = ["mod_lzma"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_math"
+libraries = ["mod_math"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_md5"
+libraries = ["mod_md5"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_mmap"
+libraries = ["mod_mmap"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_multibytecodec"
+libraries = ["mod_multibytecodec"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_pickle"
+libraries = ["mod_pickle"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_pyexpat"
+libraries = ["mod_pyexpat"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_queue"
+libraries = ["mod_queue"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_random"
+libraries = ["mod_random"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_remote_debugging"
+libraries = ["mod_remote_debugging"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_resource"
+libraries = ["mod_resource"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_select"
+libraries = ["mod_select"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_sha1"
+libraries = ["mod_sha1"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_sha2"
+libraries = ["mod_sha2"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_sha3"
+libraries = ["mod_sha3"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_socket"
+libraries = ["mod_socket"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_sqlite3"
+libraries = ["mod_sqlite3"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_ssl"
+libraries = ["mod_ssl"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_statistics"
+libraries = ["mod_statistics"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_struct"
+libraries = ["mod_struct"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_termios"
+libraries = ["mod_termios"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testbuffer"
+libraries = ["mod_testbuffer"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testcapi"
+libraries = ["mod_testcapi"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testclinic"
+libraries = ["mod_testclinic"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testclinic_limited"
+libraries = ["mod_testclinic_limited"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testimportmultiple"
+libraries = ["mod_testimportmultiple"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testinternalcapi"
+libraries = ["mod_testinternalcapi"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testlimitedcapi"
+libraries = ["mod_testlimitedcapi"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testmultiphase"
+libraries = ["mod_testmultiphase"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_testsinglephase"
+libraries = ["mod_testsinglephase"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_unicodedata"
+libraries = ["mod_unicodedata"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_uuid"
+libraries = ["mod_uuid"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_xxlimited"
+libraries = ["mod_xxlimited"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_xxlimited_35"
+libraries = ["mod_xxlimited_35"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_xxsubtype"
+libraries = ["mod_xxsubtype"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_xxtestfuzz"
+libraries = ["mod_xxtestfuzz"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_zlib"
+libraries = ["mod_zlib"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_zoneinfo"
+libraries = ["mod_zoneinfo"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+[[product]]
+name = "PythonModule_zstd"
+libraries = ["mod_zstd"]
+headers = false
+apple = { privacy-manifest = "PrivacyInfo.xcprivacy" }
+
+# END modules
