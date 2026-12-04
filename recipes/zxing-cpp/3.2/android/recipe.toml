@@ -6,7 +6,7 @@
 api = 1
 library = "zxing-cpp"
 name = "zxing-cpp"
-version = "3.2.0"
+version = "3.2.1"
 revision = 1
 # the reader carries libzueci (core/src/libzueci), the writer libzint (zint/backend), both BSD-3-Clause; the source has
 # neither text: zint/LICENSE only says which part of zint is BSD, the text is in the headers of its files. The code of
@@ -21,8 +21,8 @@ cxx-standard = ">= 20"
 
 [source]
 git = "https://github.com/zxing-cpp/zxing-cpp"
-commit = "f66b8ab4909e2ce33a1dc68add372e8d2ef99007"
-tag = "v3.2.0"
+commit = "f2eb9fdb58d06d0297f6ef739e24dc6253d34f07"
+tag = "v3.2.1"
 # zint/, the writer's backend
 submodules = true
 
