@@ -7,7 +7,7 @@ api = 1
 library = "pkg-config"
 name = "pkgconf"
 version = "3.0.11"
-revision = 1
+revision = 2
 license = "ISC"
 license-files = ["COPYING"]
 homepage = "https://github.com/pkgconf/pkgconf"
@@ -28,3 +28,4 @@ build-on = ["linux/gcc", "linux/clang"]
 [toolchains]
 meson = { version = ">= 0.47", default-recipe = "apotocki/meson" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = false  # meson looks for it; this build of pkg-config finds nothing through another

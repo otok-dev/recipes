@@ -6,7 +6,7 @@ api = 1
 library = "perl"
 name = "perl"
 version = "5.44.0"
-revision = 2
+revision = 3
 license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
 license-files = ["Artistic", "Copying"]
 homepage = "https://www.perl.org"
@@ -26,3 +26,4 @@ build-on = ["macos/xcode"]
 
 [toolchains]
 make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+perl = false  # Configure runs one to look for older perls under the prefix (inc_version_list): a new prefix has none
