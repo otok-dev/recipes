@@ -1,0 +1,84 @@
+# The otok recipe of Qt's base module (https://github.com/otok-dev/otok): qtbase for macOS, from the release archive, with
+# Xcode; frameworks, delivered as Qt's own installed tree (recipe-toml.md 3.2) in the group Qt, which Qt's other modules
+# join, a tree for arm64. libpng, libjpeg, HarfBuzz, PCRE2, OpenSSL, Brotli and zstd of otok's recipes, static
+# inside Qt's frameworks, instead of the copies Qt bundles or none; zlib of the SDK, and the system's frameworks: Cocoa,
+# Core Text for fonts, Core Foundation for collation and time zones, Metal and OpenGL, Secure Transport beside OpenSSL.
+# No Vulkan: Qt takes it on macOS through the headers of MoltenVK.
+[recipe]
+api = 1
+library = "qtbase"
+name = "qtbase"
+version = "6.12.0"
+revision = 1
+# Qt's own code, and the third-party code it still bundles: double-conversion, md4c, SQLite, TinyCBOR, the emoji
+# segmenter and others (their notices in LICENSES/)
+license = "(LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND Apache-2.0 AND BSD-3-Clause AND MIT AND blessing"
+license-files = [
+    "LICENSES/LGPL-3.0-only.txt", "LICENSES/GPL-2.0-only.txt", "LICENSES/GPL-3.0-only.txt",
+    "LICENSES/Apache-2.0.txt", "LICENSES/BSD-3-Clause.txt", "LICENSES/MIT.txt", "LICENSES/blessing.txt",
+]
+homepage = "https://www.qt.io"
+description = "Qt's base module: Core, Gui, Widgets, Network, Sql, Concurrent, PrintSupport, OpenGL and Test, with moc, rcc, uic, macdeployqt and Qt's CMake API."
+keywords = ["qt", "gui", "widgets", "framework"]
+linkage = ["dynamic"]
+# Qt 6 is C++17 at least
+cxx-standard = ">= 17"
+consumer = "tree"
+tree-group = "Qt"
+
+[source]
+url = "https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz"
+sha256 = "a951bd163c7b80fc6b8c88d7668fb56abf91c152373e13c10666763238131307"
+
+# macOS alone: Qt for iOS and visionOS is a cross build with the tools of a Qt of the Mac, which trees do not have yet.
+# Qt 6.12 supports macOS 14.4 and later (build.lua refuses a lower deployment version).
+[platforms]
+supported = ["macosx"]
+build-on = ["macos/xcode"]
+# arm64 alone: Qt runs the tools it builds while it builds, so an x86_64 tree needs Rosetta on Apple silicon, or
+# Qt's tools built for the build machine (QT_HOST_PATH)
+architectures = { macosx = ["arm64"] }
+
+[deps.libpng]
+version = ">= 1.6"
+default-recipe = "apotocki/libpng"
+linkage = "static"
+
+[deps.libjpeg-turbo]
+version = ">= 3.0"
+default-recipe = "apotocki/libjpeg-turbo"
+linkage = "static"
+
+[deps.harfbuzz]
+version = ">= 8.0"
+default-recipe = "apotocki/harfbuzz"
+linkage = "static"
+
+[deps.pcre2]
+version = ">= 10.40"
+default-recipe = "apotocki/pcre2"
+linkage = "static"
+requires-options = { pcre2-16 = true }
+
+[deps.openssl]
+version = ">= 3.0"
+default-recipe = "apotocki/openssl"
+linkage = "static"
+
+[deps.brotli]
+version = ">= 1.0"
+default-recipe = "apotocki/brotli"
+linkage = "static"
+
+[deps.zstd]
+version = ">= 1.3"
+default-recipe = "apotocki/zstd"
+linkage = "static"
+
+[toolchains]
+cmake = { version = ">= 3.22", default-recipe = "apotocki/cmake" }
+ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+
+# Qt 6.12 supports macOS 14.4 and later
+[publish.apple]
+deployment = { macos = "14.4" }
