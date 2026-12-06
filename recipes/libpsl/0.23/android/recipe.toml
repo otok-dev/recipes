@@ -6,7 +6,7 @@ api = 1
 library = "libpsl"
 name = "libpsl"
 version = "0.23.3"
-revision = 2
+revision = 3
 license = "MIT"
 license-files = ["COPYING"]
 homepage = "https://rockdaboot.github.io/libpsl/"
@@ -27,6 +27,8 @@ build-on = ["*/ndk"]
 [toolchains]
 meson = { version = ">= 1.3", default-recipe = "apotocki/meson" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = false  # meson looks for it, but this build finds nothing through it
+python = { version = ">= 3.8", default-recipe = "apotocki/python" }  # psl-make-dafsa writes the built-in list with it
 
 [[product]]
 name = "PSL"

@@ -6,7 +6,7 @@ api = 1
 library = "opencv"
 name = "opencv"
 version = "5.1.0"
-revision = 8
+revision = 9
 license = "Apache-2.0 AND BSD-3-Clause AND MIT AND MIT-Modern-Variant AND OFL-1.1"
 # OpenCV's and those of the code of others it compiles in: SoftFloat (core), Rubik (the font of putText) and the subset
 # of HarfBuzz (imgproc, unless the option harfbuzz), MSER's chi table and Annoy (features), FlatBuffers, DLPack and MLAS
@@ -191,6 +191,7 @@ when = { option = "harfbuzz" }
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = false  # CMake looks for it, but this build finds nothing through it
 
 [[product]]
 name = "OpenCV"

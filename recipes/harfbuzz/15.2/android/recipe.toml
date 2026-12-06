@@ -6,7 +6,7 @@ api = 1
 library = "harfbuzz"
 name = "harfbuzz"
 version = "15.2.0"
-revision = 3
+revision = 4
 # HarfBuzz's "Old MIT" license, and the MIT license of Microsoft's USE data compiled into its shaper tables
 license = "MIT-Modern-Variant AND MIT"
 license-files = ["COPYING", "src/ms-use/COPYING"]
@@ -36,6 +36,8 @@ build-on = ["*/ndk"]
 [toolchains]
 meson = { version = ">= 1.2", default-recipe = "apotocki/meson" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = false  # meson looks for it, but this build finds nothing through it
+python = { version = ">= 3.8", default-recipe = "apotocki/python" }  # meson runs the generators of the sources (src/gen-*.py) with it
 
 [[product]]
 name = "HarfBuzz"

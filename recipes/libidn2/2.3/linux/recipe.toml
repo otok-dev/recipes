@@ -7,7 +7,7 @@ api = 1
 library = "libidn2"
 name = "libidn2"
 version = "2.3.8"
-revision = 1
+revision = 2
 license = "(GPL-2.0-or-later OR LGPL-3.0-or-later) AND Unicode-DFS-2016"
 license-files = ["COPYING.LESSERv3", "COPYINGv2", "COPYING.unicode"]
 homepage = "https://www.gnu.org/software/libidn/#libidn2"
@@ -25,6 +25,7 @@ supported = ["linux"]
 build-on = ["linux/gcc", "linux/clang"]
 
 [toolchains]
+pkg-config = false  # configure looks for it, but finds nothing through it
 make = { version = ">= 3.81", default-recipe = "apotocki/make" }
 
 [[product]]

@@ -6,7 +6,7 @@ api = 1
 library = "ngtcp2"
 name = "ngtcp2"
 version = "1.26.0"
-revision = 2
+revision = 3
 license = "MIT"
 license-files = ["COPYING"]
 homepage = "https://github.com/ngtcp2/ngtcp2"
@@ -30,6 +30,7 @@ default-recipe = "apotocki/openssl"
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # CMake finds OpenSSL through it
 
 [[product]]
 name = "NGTCP2"

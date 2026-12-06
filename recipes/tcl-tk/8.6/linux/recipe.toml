@@ -8,7 +8,7 @@ api = 1
 library = "tcl-tk"
 name = "tcl-tk"
 version = "8.6.18"
-revision = 1
+revision = 2
 license = "TCL"
 license-files = ["license.terms", { recipe = "tk-license.terms" }]
 homepage = "https://www.tcl-lang.org"
@@ -52,3 +52,4 @@ linkage = "static"
 
 [toolchains]
 make = { version = ">= 3.81", default-recipe = "apotocki/make" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # configure of Tk asks it for xft of [system]

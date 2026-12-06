@@ -6,7 +6,7 @@ api = 1
 library = "opencv"
 name = "opencv"
 version = "5.1.0"
-revision = 7
+revision = 8
 license = "Apache-2.0 AND BSD-3-Clause AND MIT AND MIT-Modern-Variant AND OFL-1.1"
 # OpenCV's and those of the code of others it compiles in: SoftFloat (core), Rubik (the font of putText) and the subset
 # of HarfBuzz (imgproc, unless the option harfbuzz), MSER's chi table and Annoy (features), FlatBuffers, DLPack and MLAS

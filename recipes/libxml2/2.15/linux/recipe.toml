@@ -5,7 +5,7 @@ api = 1
 library = "libxml2"
 name = "libxml2"
 version = "2.15.4"
-revision = 2
+revision = 3
 license = "MIT"
 license-files = ["Copyright"]
 homepage = "https://gitlab.gnome.org/GNOME/libxml2"
@@ -36,6 +36,7 @@ when = { option = "zlib" }
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = false  # CMake looks for it, but this build finds nothing through it
 
 [[product]]
 name = "LibXml2"

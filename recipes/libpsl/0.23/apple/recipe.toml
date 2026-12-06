@@ -6,7 +6,7 @@ api = 1
 library = "libpsl"
 name = "libpsl"
 version = "0.23.3"
-revision = 1
+revision = 2
 license = "MIT"
 license-files = ["COPYING"]
 homepage = "https://rockdaboot.github.io/libpsl/"
@@ -27,6 +27,7 @@ build-on = ["macos/xcode"]
 [toolchains]
 meson = { version = ">= 1.3", default-recipe = "apotocki/meson" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+python = { version = ">= 3.8", default-recipe = "apotocki/python" }  # psl-make-dafsa writes the built-in list with it
 
 [[product]]
 name = "PSL"

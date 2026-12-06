@@ -8,7 +8,7 @@ api = 1
 library = "libarchive"
 name = "libarchive"
 version = "3.8.11"
-revision = 2
+revision = 3
 license = "BSD-2-Clause AND BSD-3-Clause AND (CC0-1.0 OR OpenSSL OR Apache-2.0)"
 license-files = ["COPYING"]
 homepage = "https://www.libarchive.org"
@@ -125,6 +125,7 @@ when = { option = "acl" }
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # CMake finds dependencies through it (libacl, libxml2, zstd, OpenSSL)
 
 [[product]]
 name = "LibArchive"

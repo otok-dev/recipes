@@ -5,6 +5,8 @@ function build(slice, options, deps)
     otok.cmake{ defines = {
         ENABLE_LIB_ONLY = true, ENABLE_DOC = false, ENABLE_FAILMALLOC = false, ENABLE_HTTP3 = false, BUILD_TESTING = false,
         BUILD_STATIC_LIBS = static, WITH_LIBXML2 = false, WITH_JEMALLOC = false,
+        -- Python runs only for the documentation: none of the machine's
+        CMAKE_DISABLE_FIND_PACKAGE_Python3 = true,
     } }
     local p = slice.prefix
     return { libraries = { nghttp2 = otok.glob(static and "lib/libnghttp2.a" or "lib/libnghttp2.dylib", p)[1] }, headers = p .. "/include" }

@@ -5,7 +5,7 @@ api = 1
 library = "dav1d"
 name = "dav1d"
 version = "1.5.5"
-revision = 1
+revision = 2
 license = "BSD-2-Clause"
 license-files = ["COPYING"]
 homepage = "https://code.videolan.org/videolan/dav1d"
@@ -22,6 +22,7 @@ supported = ["linux"]
 build-on = ["linux/gcc", "linux/clang"]
 
 [toolchains]
+pkg-config = false  # meson looks for it, but this build finds no dependency through it
 meson = { version = ">= 1.2", default-recipe = "apotocki/meson" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
 nasm = { version = ">= 2.14", default-recipe = "apotocki/nasm" }  # the assembly of x86_64

@@ -5,7 +5,7 @@ api = 1
 library = "libavif"
 name = "libavif"
 version = "1.4.2"
-revision = 1
+revision = 2
 # libavif's, and the subset of libyuv it compiles in for its conversions (third_party/libyuv, BSD-3-Clause); both in LICENSE
 license = "BSD-2-Clause AND BSD-3-Clause"
 license-files = ["LICENSE"]
@@ -31,6 +31,7 @@ default-recipe = "apotocki/dav1d"
 [toolchains]
 cmake = { version = ">= 3.22", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # CMake finds dav1d through it
 
 [[product]]
 name = "AVIF"

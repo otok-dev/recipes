@@ -5,7 +5,7 @@ api = 1
 library = "freetype"
 name = "freetype"
 version = "2.15.0"
-revision = 3
+revision = 4
 license = "FTL OR GPL-2.0-or-later"
 license-files = ["LICENSE.TXT", "docs/FTL.TXT", "docs/GPLv2.TXT"]
 homepage = "https://freetype.org"
@@ -27,6 +27,7 @@ build-on = ["linux/gcc", "linux/clang"]
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = false  # CMake looks for it, but this build finds its dependencies by find_package
 
 [[product]]
 name = "FreeType"

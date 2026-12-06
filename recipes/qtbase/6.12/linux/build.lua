@@ -79,6 +79,7 @@ end
 -- - qt.toolchain.cmake loads the toolchain file of the build after its own: there is none;
 -- - the .pri files of qmake name otok's libraries in the cache, which are inside Qt's libraries: qmake projects need
 --   none.
+-- - qmodule.pri names the pkg-config of the build, from otok's cache: qmake takes the one of the PATH.
 local function fix_machine_paths(p, deps)
     edit(p, "lib/cmake/Qt6BuildInternals/QtBuildInternalsExtra.cmake", 'set%(qtbi_orig_prefix "[^"]*"%)',
         'set(qtbi_orig_prefix "${QT_BUILD_INTERNALS_RELOCATABLE_INSTALL_PREFIX}")', 1)
@@ -90,6 +91,7 @@ local function fix_machine_paths(p, deps)
     end
     edit(p, "lib/cmake/Qt6/qt.toolchain.cmake", 'set%(__qt_initially_configured_toolchain_file "[^"]*"%)',
         'set(__qt_initially_configured_toolchain_file "")')
+    edit(p, "mkspecs/qmodule.pri", "\nPKG_CONFIG_EXECUTABLE = [^\n]*", "\nPKG_CONFIG_EXECUTABLE = pkg-config", 1)
     local pri = otok.glob("mkspecs/modules/*.pri", p)
     pri[#pri + 1] = p .. "/mkspecs/qmodule.pri"
     for _, file in ipairs(pri) do

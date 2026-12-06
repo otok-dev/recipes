@@ -5,7 +5,7 @@ api = 1
 library = "nghttp2"
 name = "nghttp2"
 version = "1.71.0"
-revision = 2
+revision = 3
 license = "MIT"
 license-files = ["COPYING"]
 homepage = "https://nghttp2.org"
@@ -25,6 +25,7 @@ build-on = ["linux/gcc", "linux/clang"]
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = false  # CMake asks it for the libraries of the applications, not built here
 
 [[product]]
 name = "NGHTTP2"

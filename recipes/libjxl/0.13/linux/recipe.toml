@@ -6,7 +6,7 @@ api = 1
 library = "libjxl"
 name = "libjxl"
 version = "0.13.0"
-revision = 1
+revision = 2
 # libjxl's, and skcms's, which libjxl_cms compiles in (a resource: its license in the recipe, LICENSE.skcms)
 license = "BSD-3-Clause"
 license-files = ["LICENSE", "PATENTS", { recipe = "LICENSE.skcms" }]
@@ -44,6 +44,7 @@ default-recipe = "apotocki/brotli"
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # CMake finds brotli and highway through it
 
 [[product]]
 name = "JXL"

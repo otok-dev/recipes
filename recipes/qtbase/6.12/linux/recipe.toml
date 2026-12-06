@@ -8,7 +8,7 @@ api = 1
 library = "qtbase"
 name = "qtbase"
 version = "6.12.0"
-revision = 1
+revision = 2
 # Qt's own code, and the third-party code it still bundles: double-conversion, md4c, SQLite, TinyCBOR, the emoji
 # segmenter and others (their notices in LICENSES/)
 license = "(LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND Apache-2.0 AND BSD-3-Clause AND MIT AND blessing"
@@ -123,3 +123,4 @@ default-recipe = "apotocki/vulkan-headers"
 [toolchains]
 cmake = { version = ">= 3.22", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # CMake finds the modules of [system] (xcb, xkbcommon, fontconfig...), OpenSSL and zstd through it

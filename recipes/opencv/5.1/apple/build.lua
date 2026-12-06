@@ -104,6 +104,8 @@ function build(slice, options, deps)
         BUILD_SHARED_LIBS = not static,
         BUILD_TESTS = false, BUILD_PERF_TESTS = false, BUILD_EXAMPLES = false, BUILD_DOCS = false, BUILD_opencv_apps = false,
         BUILD_JAVA = false, BUILD_OBJC = false, BUILD_opencv_python3 = false, BUILD_opencv_js = false, BUILD_PACKAGE = false,
+        -- no Python: the bindings are not built, and the machine's is no input of the build
+        OPENCV_PYTHON_SKIP_DETECTION = true,
         INSTALL_TESTS = false, INSTALL_C_EXAMPLES = false, INSTALL_PYTHON_EXAMPLES = false,
         OPENCV_GENERATE_SETUPVARS = false, OPENCV_GENERATE_PKGCONFIG = false, ENABLE_PRECOMPILED_HEADERS = false,
         ENABLE_CCACHE = false, OPENCV_ENABLE_NONFREE = false, INSTALL_TO_MANGLED_PATHS = false,

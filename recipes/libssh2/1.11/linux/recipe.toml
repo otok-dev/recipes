@@ -5,7 +5,7 @@ api = 1
 library = "libssh2"
 name = "libssh2"
 version = "1.11.1"
-revision = 2
+revision = 3
 license = "BSD-3-Clause"
 license-files = ["COPYING"]
 homepage = "https://libssh2.org"
@@ -33,6 +33,7 @@ default-recipe = "apotocki/zlib"
 [toolchains]
 cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
 ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # CMake finds OpenSSL through it
 
 [[product]]
 name = "LibSSH2"
