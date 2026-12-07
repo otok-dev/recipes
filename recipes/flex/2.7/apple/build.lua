@@ -6,7 +6,9 @@ function build(slice, options, deps)
     -- _GNU_SOURCE: flex calls reallocarray without declaring it otherwise, and a pointer returned as an int breaks
     -- it on 64-bit glibc
     local cflags = table.concat(slice.toolchain.cflags, " ") .. " -D_GNU_SOURCE"
-    local env = { CC = slice.toolchain.cc, CFLAGS = cflags, M4 = m4 }
+    -- LEX and YACC: the archive ships parse.c and scan.c, so no generator is needed; without them configure probes the
+    -- machine's flex and bison, which the build may not run undeclared
+    local env = { CC = slice.toolchain.cc, CFLAGS = cflags, M4 = m4, LEX = ":", YACC = ":" }
     -- without NLS and libfl: the program alone, which needs no library of the machine
     local args = { "sh", slice.source .. "/configure", "--prefix=" .. p, "--disable-nls", "--disable-libfl", "--disable-shared",
         "--disable-dependency-tracking" }
