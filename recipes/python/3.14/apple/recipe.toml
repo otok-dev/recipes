@@ -6,8 +6,8 @@
 api = 1
 library = "python"
 name = "python"
-version = "3.14.10"
-revision = 2
+version = "3.14.11"
+revision = 1
 license = "PSF-2.0"
 license-files = ["LICENSE"]
 homepage = "https://www.python.org"
@@ -18,19 +18,19 @@ keywords = ["python", "interpreter", "tool"]
 programs = ["python"]
 
 [source]
-url = "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz"
-sha256 = "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
+url = "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz"
+sha256 = "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
 
 [[resource]]
 name = "macos_arm64"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.14.10%2B20261026-aarch64-apple-darwin-install_only.tar.gz"
-sha256 = "30a18bcb9ab75e485b4bf4e5d783dde165571e7e42c56dff47a2d2c5345183a4"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.14.11%2B20261208-aarch64-apple-darwin-install_only.tar.gz"
+sha256 = "0833946de9b63740c246914fefeb32c2b9a1e990fee1d14ebb32bc2434b6d45c"
 when = { host = ["macos-arm64"] }
 
 [[resource]]
 name = "macos_x86_64"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.14.10%2B20261026-x86_64-apple-darwin-install_only.tar.gz"
-sha256 = "01cedae5d4a66ac570e13cb35fa570d0e79ba8e9affd4518a5d85b6c2b98ff10"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.14.11%2B20261208-x86_64-apple-darwin-install_only.tar.gz"
+sha256 = "d9f7f03fe88927dea375902fe779130140fefe5d4dcdf65cdc7875cc1268f0ac"
 when = { host = ["macos-x86_64"] }
 
 [platforms]
