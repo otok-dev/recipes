@@ -27,10 +27,12 @@ function build(slice, options, deps)
     end
     table.insert(module, "    export *\n}\n")
     otok.write(slice.prefix .. "/module.modulemap", table.concat(module, "\n"))
+    -- the dylibs carry the major version of the release in their names (libssl.4.dylib for 4.x)
+    local suffix = static and ".a" or ("." .. slice.version:match("^%d+") .. ".dylib")
     return {
         libraries = {
-            ssl = slice.prefix .. (static and "/lib/libssl.a" or "/lib/libssl.3.dylib"),
-            crypto = slice.prefix .. (static and "/lib/libcrypto.a" or "/lib/libcrypto.3.dylib"),
+            ssl = slice.prefix .. "/lib/libssl" .. suffix,
+            crypto = slice.prefix .. "/lib/libcrypto" .. suffix,
         },
         headers = slice.prefix .. "/include",
         module_map = slice.prefix .. "/module.modulemap",
