@@ -7,7 +7,7 @@
 api = 1
 library = "python"
 name = "python"
-version = "3.15.2"
+version = "3.15.3"
 revision = 1
 license = "PSF-2.0"
 license-files = ["LICENSE"]
@@ -19,31 +19,31 @@ keywords = ["python", "interpreter", "tool"]
 programs = ["python"]
 
 [source]
-url = "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tar.xz"
-sha256 = "8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de"
+url = "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz"
+sha256 = "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8"
 
 [[resource]]
 name = "linux_x86_64"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-x86_64-unknown-linux-gnu-install_only.tar.gz"
-sha256 = "08d4ae9024a7cfbd3b70e559241afa2571cd3208d7bd5f96f88e0080dd4092aa"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-x86_64-unknown-linux-gnu-install_only.tar.gz"
+sha256 = "aa9a9d591b566a524547a894752c152762b2d91dc02a3e0096a5d1fd9efa69d6"
 when = { host = ["linux-x86_64"] }
 
 [[resource]]
 name = "linux_arm64"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-aarch64-unknown-linux-gnu-install_only.tar.gz"
-sha256 = "6fc73e8a4c80a65d2a0ed21535c65383f7b9f96bb58a5f40ed035bd7ee318616"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-aarch64-unknown-linux-gnu-install_only.tar.gz"
+sha256 = "c35f99d7b67efd4d1c76d610f0d72752bcd42d6f00bf59d141b3118e0dc270f7"
 when = { host = ["linux-arm64"] }
 
 [[resource]]
 name = "linux_x86_64_musl"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-x86_64-unknown-linux-musl-install_only.tar.gz"
-sha256 = "369c945a2004ababf340014e5febe716852d5d190e89c998b4b047ccb531627a"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-x86_64-unknown-linux-musl-install_only.tar.gz"
+sha256 = "756afaffacca4353c5ed08b40334aadc0ac6b90c2d1a2dabd9c2c27cdb84e795"
 when = { host = ["linux-x86_64-musl"] }
 
 [[resource]]
 name = "linux_arm64_musl"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-aarch64-unknown-linux-musl-install_only.tar.gz"
-sha256 = "2bdc94b8155ee7aff6a4c4d24d23e26cf98adbee71734273865f4d8e2c41b77c"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-aarch64-unknown-linux-musl-install_only.tar.gz"
+sha256 = "b30180884c1f98f7380531f8470132f51d399fbd34a592d868a1c3596a20306e"
 when = { host = ["linux-arm64-musl"] }
 
 [platforms]
