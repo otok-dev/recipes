@@ -6,7 +6,7 @@
 api = 1
 library = "otok"
 name = "otok"
-version = "0.7.6"
+version = "0.7.8"
 revision = 1
 license = "GPL-3.0-only WITH AdditionRef-otok-output-exception"
 license-files = ["LICENSE", "LICENSE-EXCEPTION"]
@@ -20,8 +20,8 @@ cxx-standard = ">= 23"
 programs = ["otok"]
 
 [source]
-url = "https://github.com/otok-dev/otok/releases/download/v0.7.6/otok-0.7.6.tar.gz"
-sha256 = "9c1fe0f2abb508087334046feb228e3283f5105a3fd9e307342cc5171d620903"
+url = "https://github.com/otok-dev/otok/releases/download/v0.7.8/otok-0.7.8.tar.gz"
+sha256 = "a75cd95a25ce8989eb1dce17dea28fa44fd0ab9b146000fbb29b0f3b33a29891"
 
 [platforms]
 supported = ["windows"]
