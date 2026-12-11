@@ -7,8 +7,8 @@
 api = 1
 library = "python"
 name = "python"
-version = "3.14.10"
-revision = 3
+version = "3.14.11"
+revision = 1
 license = "PSF-2.0"
 license-files = ["LICENSE"]
 homepage = "https://www.python.org"
@@ -19,31 +19,31 @@ keywords = ["python", "interpreter", "tool"]
 programs = ["python"]
 
 [source]
-url = "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz"
-sha256 = "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
+url = "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz"
+sha256 = "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
 
 [[resource]]
 name = "linux_x86_64"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.14.10%2B20261026-x86_64-unknown-linux-gnu-install_only.tar.gz"
-sha256 = "1b38024924eb7f4cf0cab45d7b871d1f1991354190fccd2625ac7529a43786e2"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.14.11%2B20261208-x86_64-unknown-linux-gnu-install_only.tar.gz"
+sha256 = "042d35ca441d37afc253fd45f4fd73304b76f37f7d94029d6d40811ba0fee144"
 when = { host = ["linux-x86_64"] }
 
 [[resource]]
 name = "linux_arm64"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.14.10%2B20261026-aarch64-unknown-linux-gnu-install_only.tar.gz"
-sha256 = "dcc31ce7b9ddbbffac160da7fff0cc069054f43eca52382a7d0eebf94e985b88"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.14.11%2B20261208-aarch64-unknown-linux-gnu-install_only.tar.gz"
+sha256 = "93cecc99506d9eea155aa4aa9e960209d5e68166ee5b39a128a4739514b5c7a1"
 when = { host = ["linux-arm64"] }
 
 [[resource]]
 name = "linux_x86_64_musl"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.14.10%2B20261026-x86_64-unknown-linux-musl-install_only.tar.gz"
-sha256 = "4c03a4d9d582ce3610f622c2d69c9a83cbfbdd6fc1d75689820f8f54aa73f0dc"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.14.11%2B20261208-x86_64-unknown-linux-musl-install_only.tar.gz"
+sha256 = "3fd0d36517f30805872ebce0ebe87e38b56e3d62db046b63f8d94bf211705ec9"
 when = { host = ["linux-x86_64-musl"] }
 
 [[resource]]
 name = "linux_arm64_musl"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.14.10%2B20261026-aarch64-unknown-linux-musl-install_only.tar.gz"
-sha256 = "2220e769dfae157c16cd387705bf6b9a934955d93e0b818112c2f296cc3ae50f"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.14.11%2B20261208-aarch64-unknown-linux-musl-install_only.tar.gz"
+sha256 = "e5f36844955a9f86e4af796e24945d4536f2e0f65f86cfc1e9e49375647ee04e"
 when = { host = ["linux-arm64-musl"] }
 
 [platforms]

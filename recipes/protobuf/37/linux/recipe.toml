@@ -1,0 +1,67 @@
+# The otok recipe of Protocol Buffers (https://github.com/otok-dev/otok): the C++ runtime (libprotobuf or libprotobuf-lite) for Linux, from the
+# release archive, with protobuf's CMake and the Abseil of deps, static; protoc for the build machine where it is a tool.
+[recipe]
+api = 1
+library = "protobuf"
+name = "protobuf"
+version = "37.0"
+revision = 1
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+homepage = "https://protobuf.dev"
+documentation = "https://protobuf.dev/reference/cpp/"
+description = "Protocol Buffers, Google's data interchange format: the C++ runtime, and protoc for the build machine."
+keywords = ["protobuf", "serialization", "rpc"]
+cxx-standard = ">= 17"
+linkage = ["static"]
+
+# protoc in the tool slice (build.lua): for the recipes that generate code with it and for projects that deliver it
+[tool]
+programs = ["protoc"]
+
+[source]
+url = "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz"
+sha256 = "d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d"
+
+[options.runtime]
+type = "enum"
+values = ["full", "lite"]
+default = "full"
+doc = "The runtime: full (libprotobuf: reflection, descriptors, text and JSON) or lite (libprotobuf-lite: messages optimized for code size, no reflection). A program uses one of them."
+
+[options.zlib]
+type = "bool"
+default = false
+additive = true
+doc = "GzipOutputStream and ZeroCopyGzip streams, with zlib."
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]
+
+[deps.abseil]
+version = ">= 20260000"
+default-recipe = "apotocki/abseil"
+
+[deps.zlib]
+version = ">= 1.2"
+default-recipe = "apotocki/zlib"
+when = { option = "zlib" }
+
+[toolchains]
+cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
+ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+
+[[product]]
+name = "Protobuf"
+when = { option = "runtime", is = "full" }
+libraries = ["protobuf", "utf8_validity"]
+
+[[product]]
+name = "ProtobufLite"
+when = { option = "runtime", is = "lite" }
+libraries = ["protobuf-lite", "utf8_validity"]
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.Protobuf]
+targets = { "protobuf::libprotobuf" = "Protobuf", "protobuf::libprotobuf-lite" = "ProtobufLite" }

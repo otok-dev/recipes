@@ -7,8 +7,8 @@
 api = 1
 library = "python"
 name = "python"
-version = "3.14.10"
-revision = 2
+version = "3.14.11"
+revision = 1
 license = "PSF-2.0"
 license-files = ["LICENSE"]
 homepage = "https://www.python.org"
@@ -19,19 +19,19 @@ keywords = ["python", "interpreter", "tool"]
 programs = ["python"]
 
 [source]
-url = "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz"
-sha256 = "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
+url = "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz"
+sha256 = "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
 
 [[resource]]
 name = "windows_x86_64"
-url = "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip"
-sha256 = "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+url = "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip"
+sha256 = "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
 when = { host = ["windows-x86_64"] }
 
 [[resource]]
 name = "windows_arm64"
-url = "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-arm64.zip"
-sha256 = "bbe116bb1248820359cbf25127ac5c7794ea161869d83686cfbc9a45203ff836"
+url = "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-arm64.zip"
+sha256 = "e3468b4af2bec7dd6390a271f347213b1a18658b0bf33a9d2b73554a2fba536e"
 when = { host = ["windows-arm64"] }
 
 [platforms]
