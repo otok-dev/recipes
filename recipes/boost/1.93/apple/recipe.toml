@@ -5,7 +5,7 @@ api = 1
 library = "boost"
 name = "boost"
 version = "1.93.0"
-revision = 1
+revision = 2
 license = "BSL-1.0"
 license-files = ["LICENSE_1_0.txt"]
 homepage = "https://www.boost.org"
@@ -20,8 +20,9 @@ url = "https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.bz2"
 mirrors = ["https://sourceforge.net/projects/boost/files/boost/1.93.0/boost_1_93_0.tar.bz2"]
 sha256 = "f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb"
 # Boost.Context has no assembly for arm64_32 (watchOS): the arm64 one with 32-bit pointers; codecvt_null in serialization
-# alone, as Boost's CMake builds it
-patches = ["patches/0001-context-arm64_32.patch", "patches/0004-serialization-codecvt-null-once.patch"]
+# alone, as Boost's CMake builds it; Asio 1.93 without sendmsg_x and recvmsg_x on tvOS and watchOS, whose SDKs prohibit
+# the syscall() it reaches them through
+patches = ["patches/0001-context-arm64_32.patch", "patches/0004-serialization-codecvt-null-once.patch", "patches/0005-asio-recvmmsg-tvos-watchos.patch"]
 
 [platforms]
 supported = ["ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim"]
@@ -32,7 +33,7 @@ type = "list"
 values = ["atomic", "charconv", "chrono", "cobalt", "container", "context", "contract", "coroutine", "date_time", "exception", "fiber", "filesystem", "graph", "iostreams", "json", "locale", "log", "math", "nowide", "process", "program_options", "random", "regex", "serialization", "stacktrace", "test", "thread", "timer", "type_erasure", "url", "wave"]
 default = []
 additive = true
-doc = "The compiled libraries to build (b2 --with-<library>); each becomes a product. Without any, Boost is its headers."
+doc = "The compiled libraries to build (b2 --with-<library>); each becomes a product. Without any, Boost is its headers. container is header-only from 1.93: it adds nothing, Boost holds it."
 
 [options.icu]
 type = "bool"
@@ -74,18 +75,11 @@ apple = { privacy-manifest = "privacy/boot.xcprivacy" }
 
 [[product]]
 name = "BoostCobalt"
-libraries = ["cobalt", "cobalt_io", "container", "context", "date_time", "exception"]
+libraries = ["cobalt", "cobalt_io", "context", "date_time", "exception"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "cobalt" }
 apple = { privacy-manifest = "privacy/timestamps.xcprivacy" }
-
-[[product]]
-name = "BoostContainer"
-libraries = ["container"]
-headers = false
-depends = ["Boost"]
-when = { option = "libraries", has = "container" }
 
 [[product]]
 name = "BoostContext"
@@ -96,7 +90,7 @@ when = { option = "libraries", has = "context" }
 
 [[product]]
 name = "BoostContract"
-libraries = ["contract", "atomic", "chrono", "container", "date_time", "exception", "thread"]
+libraries = ["contract", "atomic", "chrono", "date_time", "exception", "thread"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "contract" }
@@ -111,7 +105,7 @@ when = { option = "libraries", has = "coroutine" }
 
 [[product]]
 name = "BoostDateTime"
-libraries = ["date_time", "container", "exception"]
+libraries = ["date_time", "exception"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "date_time" }
@@ -141,7 +135,7 @@ apple = { privacy-manifest = "privacy/timestamps-disk.xcprivacy" }
 
 [[product]]
 name = "BoostGraph"
-libraries = ["graph", "atomic", "chrono", "container", "date_time", "exception", "math_c99", "math_c99f", "math_c99l", "math_tr1", "math_tr1f", "math_tr1l", "random", "serialization", "thread", "wserialization"]
+libraries = ["graph", "atomic", "chrono", "date_time", "exception", "math_c99", "math_c99f", "math_c99l", "math_tr1", "math_tr1f", "math_tr1l", "random", "serialization", "thread", "wserialization"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "graph" }
@@ -157,14 +151,14 @@ apple = { privacy-manifest = "privacy/timestamps.xcprivacy" }
 
 [[product]]
 name = "BoostJson"
-libraries = ["json", "container"]
+libraries = ["json"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "json" }
 
 [[product]]
 name = "BoostLocale"
-libraries = ["locale", "atomic", "charconv", "chrono", "container", "date_time", "exception", "thread"]
+libraries = ["locale", "atomic", "charconv", "chrono", "date_time", "exception", "thread"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "locale" }
@@ -172,7 +166,7 @@ apple = { privacy-manifest = "privacy/boot.xcprivacy" }
 
 [[product]]
 name = "BoostLog"
-libraries = ["log", "log_setup", "atomic", "chrono", "container", "date_time", "exception", "filesystem", "serialization", "thread", "wserialization"]
+libraries = ["log", "log_setup", "atomic", "chrono", "date_time", "exception", "filesystem", "serialization", "thread", "wserialization"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "log" }
@@ -180,7 +174,7 @@ apple = { privacy-manifest = "privacy/all.xcprivacy" }
 
 [[product]]
 name = "BoostMath"
-libraries = ["math_c99", "math_c99f", "math_c99l", "math_tr1", "math_tr1f", "math_tr1l", "container", "random"]
+libraries = ["math_c99", "math_c99f", "math_c99l", "math_tr1", "math_tr1f", "math_tr1l", "random"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "math" }
@@ -194,7 +188,7 @@ when = { option = "libraries", has = "nowide" }
 
 [[product]]
 name = "BoostProcess"
-libraries = ["process", "container", "context", "date_time", "exception", "filesystem"]
+libraries = ["process", "context", "date_time", "exception", "filesystem"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "process" }
@@ -202,7 +196,7 @@ apple = { privacy-manifest = "privacy/timestamps-disk.xcprivacy" }
 
 [[product]]
 name = "BoostProgramOptions"
-libraries = ["program_options", "container"]
+libraries = ["program_options"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "program_options" }
@@ -223,7 +217,7 @@ when = { option = "libraries", has = "regex" }
 
 [[product]]
 name = "BoostSerialization"
-libraries = ["serialization", "wserialization", "atomic", "chrono", "container", "date_time", "exception", "thread"]
+libraries = ["serialization", "wserialization", "atomic", "chrono", "date_time", "exception", "thread"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "serialization" }
@@ -273,7 +267,7 @@ apple = { privacy-manifest = "privacy/boot.xcprivacy" }
 
 [[product]]
 name = "BoostThread"
-libraries = ["thread", "atomic", "chrono", "container", "date_time", "exception"]
+libraries = ["thread", "atomic", "chrono", "date_time", "exception"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "thread" }
@@ -288,7 +282,7 @@ when = { option = "libraries", has = "timer" }
 
 [[product]]
 name = "BoostTypeErasure"
-libraries = ["type_erasure", "atomic", "chrono", "container", "date_time", "exception", "thread"]
+libraries = ["type_erasure", "atomic", "chrono", "date_time", "exception", "thread"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "type_erasure" }
@@ -303,7 +297,7 @@ when = { option = "libraries", has = "url" }
 
 [[product]]
 name = "BoostWave"
-libraries = ["wave", "atomic", "chrono", "container", "date_time", "exception", "filesystem", "serialization", "thread", "wserialization"]
+libraries = ["wave", "atomic", "chrono", "date_time", "exception", "filesystem", "serialization", "thread", "wserialization"]
 headers = false
 depends = ["Boost"]
 when = { option = "libraries", has = "wave" }
@@ -322,7 +316,7 @@ apple = { privacy-manifest = "privacy/all.xcprivacy" }
 "Boost::chrono" = "BoostChrono"
 "Boost::cobalt" = "BoostCobalt"
 "Boost::cobalt_io" = "BoostCobalt"
-"Boost::container" = "BoostContainer"
+"Boost::container" = "Boost"
 "Boost::context" = "BoostContext"
 "Boost::contract" = "BoostContract"
 "Boost::coroutine" = "BoostCoroutine"
@@ -368,7 +362,7 @@ charconv = "BoostCharconv"
 chrono = "BoostChrono"
 cobalt = "BoostCobalt"
 cobalt_io = "BoostCobalt"
-container = "BoostContainer"
+container = "Boost"
 context = "BoostContext"
 contract = "BoostContract"
 coroutine = "BoostCoroutine"
