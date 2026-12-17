@@ -1,0 +1,32 @@
+# The otok recipe of lexertl14 (https://github.com/otok-dev/otok): the lexical analyser generator library of C++14 and
+# later, for Android, from upstream's commit of version 1.3.6 (it tags no releases); its headers.
+[recipe]
+api = 1
+library = "lexertl"
+name = "lexertl"
+version = "1.3.6"
+revision = 1
+license = "BSL-1.0"
+# upstream ships no licence file: its headers name the Boost Software License 1.0, whose text the recipe carries
+license-files = [{ recipe = "LICENSE" }]
+homepage = "http://www.benhanson.net/lexertl.html"
+description = "lexertl: a header-only lexical analyser generator library: rules of regular expressions built into a state machine at run time, matched by lookup, or generated as C++ code."
+keywords = ["lexer", "lexical-analysis", "regex", "tokenizer", "cpp", "header-only"]
+cxx-standard = ">= 14"
+
+[source]
+git = "https://github.com/BenHanson/lexertl14"
+commit = "e6f3402d186148bd4b42dc704bedb83a185f0373"
+
+[platforms]
+supported = ["android"]
+build-on = ["*/ndk"]
+
+[[product]]
+name = "Lexertl"
+libraries = []
+link = { runtime = "c++" }
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.lexertl]
+targets = { "lexertl::lexertl" = "Lexertl" }
