@@ -1,0 +1,34 @@
+# The otok recipe of the JNI headers of OpenJDK (https://github.com/otok-dev/otok) for macOS (the platforms with a JVM; Android has its own jni.h in the NDK): jni.h and jni_md.h of
+# JDK 25 (the release tag jdk-25-ga), for native code that implements or calls Java methods through the Java Native
+# Interface. Only the headers: the JVM (jvm.dll, libjvm) is the Java runtime's, loaded by it or by the application.
+[recipe]
+api = 1
+library = "jni"
+name = "jni"
+version = "25.0.0"
+revision = 1
+# the headers say so: GPL 2 with the "Classpath" exception, which lets code including them be under any license
+license = "GPL-2.0-only WITH Classpath-exception-2.0"
+license-files = ["LICENSE"]
+homepage = "https://openjdk.org/"
+description = "JNI headers of OpenJDK (jni.h, jni_md.h): the Java Native Interface for native libraries that implement or call Java methods."
+keywords = ["jni", "java", "jvm", "openjdk", "native", "header-only"]
+c-standard = ">= 99"
+
+[source]
+git = "https://github.com/openjdk/jdk"
+commit = "6c48f4ed707bf0b15f9b6098de30db8aae6fa40f"
+tag = "jdk-25-ga"
+
+[platforms]
+supported = ["macosx"]
+build-on = ["macos/xcode"]
+
+[[product]]
+name = "JNI"
+libraries = []
+apple = { privacy-manifest = "none" }
+
+# the CMake names of the library (recipe-toml.md 11.4): those of CMake's FindJNI for the headers
+[cmake.JNI]
+targets = { "JNI::JNI" = "JNI" }
