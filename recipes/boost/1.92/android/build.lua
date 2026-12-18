@@ -29,11 +29,9 @@ local unoffered = { stacktrace_addr2line = true, stacktrace_dump = true, stacktr
 function build(slice, options, deps)
     local selected = options.libraries
     -- Boost.Locale converts with ICU or iconv, which Android's libc has from API 28 on: b2 would leave it out silently
-    if not deps.icu4c and tonumber(slice.android.api) < 28 then
-        for _, l in ipairs(selected) do
-            if l == "locale" then
-                error("Boost.Locale needs ICU or iconv, which Android has from API 28 on, not at " .. slice.android.api .. ": set the option icu, or deployment.android to 28 or later")
-            end
+    for _, l in ipairs(selected) do
+        if l == "locale" and not deps.icu4c and tonumber(slice.android.api) < 28 then
+            error("Boost.Locale needs ICU or iconv, which Android has from API 28 on, not at " .. slice.android.api .. ": set the option icu, or deployment.android to 28 or later")
         end
     end
     if #selected > 0 then
