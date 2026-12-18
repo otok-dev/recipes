@@ -7,7 +7,7 @@ api = 1
 library = "flex"
 name = "flex"
 version = "2.6.17"
-revision = 1
+revision = 2
 # the m4 beside the program: GPL-3.0-or-later (COPYING-m4, the COPYING of GNU M4 1.4.21)
 license = "BSD-3-Clause-flex AND GPL-3.0-or-later"
 license-files = ["COPYING", { recipe = "COPYING-m4" }]
