@@ -25,6 +25,9 @@ function build(slice, options, deps)
             BOOST_LOCALE_ENABLE_ICU = false,
             BOOST_MATH_BUILD_WITH_LEGACY_FUNCTIONS = true,  -- the C99 and TR1 libraries, which b2 builds
             BUILD_TESTING = false,
+            -- Boost.JSON looks for Python (find_package(Python3), running the machine's python3) for its GDB pretty
+            -- printers, which nothing builds
+            CMAKE_DISABLE_FIND_PACKAGE_BoostPrettyPrinters = true,
             -- Boost.Context assembled by clang-cl, in GNU syntax: its armclang sources for ARM64; for x86_64 its gas
             -- sources, which cmake/CMakeLists.txt turns into clang's (LLVM has no armasm64, and llvm-ml makes absolute
             -- addresses of what ml64 addresses relative to RIP, which MSVC's linker refuses)

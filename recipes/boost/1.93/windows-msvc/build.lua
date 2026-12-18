@@ -25,6 +25,10 @@ function build(slice, options, deps)
         -- where WinDbg is, b2 builds stacktrace_windbg instead of stacktrace_basic: the product BoostStacktraceBasic
         -- holds it, as Boost's CMake builds it
         args[#args + 1] = "boost.stacktrace.basic=on"
+        -- and stacktrace_windbg, stacktrace_windbg_cached off: b2 builds them where its check runs a program with WinDbg,
+        -- which a slice for another architecture of the machine (arm64 on x86_64) cannot run; no product offers them
+        args[#args + 1] = "boost.stacktrace.windbg=off"
+        args[#args + 1] = "boost.stacktrace.windbg_cached=off"
         -- ICU only when asked for: b2 would take any ICU it finds (has_icu), so it is turned off otherwise
         if deps.icu4c then
             args[#args + 1] = "-sICU_PATH=" .. deps.icu4c.prefix
