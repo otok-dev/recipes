@@ -37,6 +37,15 @@ function build(slice, options, deps)
             args[#args + 1] = "--disable-icu"
         end
         otok.b2{ b2 = slice.tools.prefix .. "/bin/b2", args = args, targets = { "stage" } }
+        -- b2's CMake configs name the directory they were staged in, the work directory, to tell a symbolic link to it
+        -- from it: dropped, so that the slice is the same wherever it is built (they find their files relative to
+        -- themselves without it)
+        for _, file in ipairs(otok.glob("lib/cmake/*/*-config.cmake", slice.prefix)) do
+            local text = otok.read(file)
+            local kept = text:gsub("# If the computed and the original directories are symlink%-equivalent, use original\r?\n"
+                .. ".-unset%(_BOOST_CMAKEDIR_ORIGINAL%)\r?\nendif%(%)\r?\n", "")
+            if kept ~= text then otok.write(file, kept) end
+        end
     end
     -- the headers, without b2 install copying 16000 files one by one
     otok.copy(slice.source .. "/boost", slice.prefix .. "/include/boost")

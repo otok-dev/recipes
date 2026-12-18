@@ -14,6 +14,10 @@ local function msvc(slice, options, shared)
         "--prefix=C:\\Program Files\\OpenSSL", "--openssldir=C:\\Program Files\\Common Files\\SSL",
         "CFLAGS=/nologo /W3 /wd4090 " .. table.concat(slice.toolchain.cflags, " ") }
     if options["no-deprecated"] then table.insert(configure, "no-deprecated") end
+    -- lib.exe's flags of the slice (/Brepro: archives without time stamps), which only its command line gives it; nothing
+    -- from an otok without slice.toolchain.arflags
+    local arflags = slice.toolchain.arflags or {}
+    if #arflags > 0 then table.insert(configure, "ARFLAGS=/nologo " .. table.concat(arflags, " ")) end
     -- without --debug Configure defines NDEBUG; with it DEBUG and _DEBUG, as its VC- targets do (the flags stay otok's)
     if slice.configuration == "debug" then table.insert(configure, "--debug") end
     otok.run(configure, { cwd = slice.build, env = env })

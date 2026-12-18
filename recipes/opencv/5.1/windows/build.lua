@@ -176,7 +176,11 @@ function build(slice, options, deps)
     -- OpenCV installs the static libraries of its copies of libraries beside it, which consumers would have to name
     local extra = static and otok.glob("lib/3rdparty/*.lib", p) or {}
     if #extra > 0 then
-        local argv = { slice.toolchain.ar, "/NOLOGO", "/OUT:" .. lib, lib }
+        local argv = { slice.toolchain.ar, "/NOLOGO" }
+        -- lib.exe's flags of the slice (/Brepro), none from an otok without slice.toolchain.arflags
+        for _, f in ipairs(slice.toolchain.arflags or {}) do argv[#argv + 1] = f end
+        argv[#argv + 1] = "/OUT:" .. lib
+        argv[#argv + 1] = lib
         for _, f in ipairs(extra) do argv[#argv + 1] = f end
         otok.run(argv)
     end
