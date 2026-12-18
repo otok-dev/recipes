@@ -4,7 +4,9 @@
 function build(slice, options, deps)
     local p = slice.prefix
     local m4 = deps.tools.m4.bin .. "/m4"
-    local env = { CC = slice.toolchain.cc, CFLAGS = table.concat(slice.toolchain.cflags, " "), M4 = m4 }
+    -- LEX=: skips configure's lex check, which runs the machine's flex (and the m4 it runs): the scanners are generated
+    -- in the archive, and the examples needing flex are built by make check alone
+    local env = { CC = slice.toolchain.cc, CFLAGS = table.concat(slice.toolchain.cflags, " "), M4 = m4, LEX = ":" }
     -- without NLS and yacc: the program alone, which needs no library of the machine
     local args = { "sh", slice.source .. "/configure", "--prefix=" .. p, "--disable-nls", "--disable-yacc",
         "--disable-dependency-tracking" }

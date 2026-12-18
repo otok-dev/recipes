@@ -7,7 +7,7 @@ api = 1
 library = "bison"
 name = "bison"
 version = "3.8.2"
-revision = 2
+revision = 3
 # the m4 beside the program is GPL-3.0-or-later as well
 license = "GPL-3.0-or-later"
 license-files = ["COPYING"]
