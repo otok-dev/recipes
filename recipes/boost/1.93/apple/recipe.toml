@@ -5,7 +5,7 @@ api = 1
 library = "boost"
 name = "boost"
 version = "1.93.0"
-revision = 3
+revision = 4
 license = "BSL-1.0"
 license-files = ["LICENSE_1_0.txt"]
 homepage = "https://www.boost.org"
@@ -399,3 +399,11 @@ timer = "BoostTimer"
 type_erasure = "BoostTypeErasure"
 url = "BoostUrl"
 wave = "BoostWave"
+
+# Publication builds the compiled libraries too but process, which only macOS of Apple's platforms can build, not only the headers of the defaults;
+# C++20, which Boost.Cobalt needs
+[publish.apple]
+cxx-standard = 20
+
+[[publish.check]]
+options = { libraries = ["atomic", "charconv", "chrono", "cobalt", "container", "context", "contract", "coroutine", "date_time", "exception", "fiber", "filesystem", "graph", "iostreams", "json", "locale", "log", "math", "nowide", "program_options", "random", "regex", "serialization", "stacktrace", "test", "thread", "timer", "type_erasure", "url", "wave"] }
