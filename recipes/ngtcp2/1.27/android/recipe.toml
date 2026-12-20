@@ -1,0 +1,41 @@
+# The otok recipe of ngtcp2 (https://github.com/otok-dev/otok): libngtcp2, the QUIC library, and libngtcp2_crypto_ossl, its
+# glue to the QUIC API of OpenSSL 3.5 or later, for Android, from the release archive, with ngtcp2's CMake, the libraries
+# only; static or dynamic.
+[recipe]
+api = 1
+library = "ngtcp2"
+name = "ngtcp2"
+version = "1.27.0"
+revision = 1
+license = "MIT"
+license-files = ["COPYING"]
+homepage = "https://github.com/ngtcp2/ngtcp2"
+documentation = "https://nghttp2.org/ngtcp2/"
+description = "ngtcp2, an implementation of the IETF QUIC protocol (RFC 9000) in C, with OpenSSL as its TLS."
+keywords = ["quic", "http3", "tls"]
+linkage = ["static", "dynamic"]
+
+[source]
+url = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.0/ngtcp2-1.27.0.tar.xz"
+sha256 = "47a45831928b84f6829834326820b25ecc5728a4971dd1b0cbd7dd4aed99c4d7"
+
+[platforms]
+supported = ["android"]
+build-on = ["*/ndk"]
+
+[deps.openssl]
+version = ">= 3.5"
+default-recipe = "apotocki/openssl"
+
+[toolchains]
+cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
+ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+pkg-config = { version = ">= 1", default-recipe = "apotocki/pkgconf" }  # CMake finds OpenSSL through it
+
+[[product]]
+name = "NGTCP2"
+libraries = ["ngtcp2_crypto_ossl", "ngtcp2"]
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.ngtcp2]
+targets = { "ngtcp2::ngtcp2{,_static}" = "NGTCP2", "ngtcp2::ngtcp2_crypto_ossl{,_static}" = "NGTCP2" }
