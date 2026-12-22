@@ -1,0 +1,28 @@
+# The otok recipe of Meson (https://github.com/otok-dev/otok): the meson program for the builds of other recipes, which
+# name it as their toolchain (`meson = { default-recipe = "apotocki/meson" }`). Meson is Python: the program is meson.py,
+# run by the Python of the python recipe (docs/PLAN.md decision 70 of otok); the builds that use it bring their ninja.
+[recipe]
+api = 1
+library = "meson"
+name = "meson"
+version = "1.13.0"
+revision = 1
+license = "Apache-2.0"
+license-files = ["COPYING"]
+homepage = "https://mesonbuild.com"
+description = "Meson, the build system: meson.py and its mesonbuild package, run by Python."
+keywords = ["build", "tool"]
+
+[tool]
+programs = ["meson"]
+
+[source]
+url = "https://github.com/mesonbuild/meson/releases/download/1.13.0/meson-1.13.0.tar.gz"
+sha256 = "9c689a80a73bd51d98868f463f3554a64e4def838a609c2bfd223f048b0c2d02"
+
+[platforms]
+supported = ["linux"]
+build-on = ["linux/gcc", "linux/clang"]
+
+[toolchains]
+python = { version = ">= 3.10", default-recipe = "apotocki/python" }
