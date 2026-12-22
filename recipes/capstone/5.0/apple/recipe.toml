@@ -1,0 +1,48 @@
+# The otok recipe of Capstone (https://github.com/otok-dev/otok): a disassembler of many processors, for every Apple platform,
+# from the release tag, with Capstone's CMake, the library only (no cstool); static or dynamic.
+[recipe]
+api = 1
+library = "capstone"
+name = "capstone"
+version = "5.0.9"
+revision = 1
+license = "BSD-3-Clause AND NCSA"
+license-files = ["LICENSE.TXT", "LICENSE_LLVM.TXT"]
+homepage = "https://www.capstone-engine.org"
+description = "Capstone, a disassembly framework for x86, ARM, ARM64, RISC-V, MIPS, PowerPC and other processors."
+keywords = ["disassembler", "disassembly", "reverse-engineering", "x86", "arm"]
+linkage = ["static", "dynamic"]
+
+[source]
+git = "https://github.com/capstone-engine/capstone"
+commit = "022575848782a4801fd150fdbc927effcbca0864"
+tag = "5.0.9"
+
+[platforms]
+supported = ["ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim"]
+build-on = ["macos/xcode"]
+
+[options.architectures]
+type = "list"
+values = ["arm", "arm64", "bpf", "evm", "m68k", "m680x", "mips", "mos65xx", "ppc",
+    "riscv", "sh", "sparc", "sysz", "tms320c64x", "tricore", "wasm", "x86", "xcore"]
+default = ["arm", "arm64", "bpf", "evm", "m68k", "m680x", "mips", "mos65xx", "ppc",
+    "riscv", "sh", "sparc", "sysz", "tms320c64x", "tricore", "wasm", "x86", "xcore"]
+additive = true
+doc = "The processors Capstone disassembles; fewer make a smaller library. cs_open fails with CS_ERR_ARCH for one left out (cs_support tells)."
+
+[toolchains]
+cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
+ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+
+[[product]]
+name = "Capstone"
+libraries = ["capstone"]
+apple = { privacy-manifest = "none" }
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.capstone]
+targets = { "capstone::capstone_{static,shared}" = "Capstone" }
+
+[[publish.check]]
+options = { architectures = ["arm", "arm64", "x86"] }
