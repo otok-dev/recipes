@@ -4,8 +4,8 @@
 api = 1
 library = "libsodium"
 name = "libsodium"
-version = "1.0.22"
-revision = 2
+version = "1.0.23"
+revision = 1
 license = "ISC"
 license-files = ["LICENSE"]
 homepage = "https://libsodium.org"
@@ -15,11 +15,11 @@ keywords = ["crypto", "cryptography", "encryption", "signatures", "nacl"]
 linkage = ["static", "dynamic"]
 
 # The archive of the release, signed with minisign by libsodium's key RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3
-# (libsodium-1.0.22.tar.gz.minisig); the same file is an asset of the release on GitHub.
+# (libsodium-1.0.23.tar.gz.minisig); the same file is an asset of the release on GitHub.
 [source]
-url = "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz"
-sha256 = "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349"
-mirrors = ["https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz"]
+url = "https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz"
+sha256 = "7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4"
+mirrors = ["https://github.com/jedisct1/libsodium/releases/download/1.0.23-RELEASE/libsodium-1.0.23.tar.gz"]
 
 [platforms]
 supported = ["windows"]
