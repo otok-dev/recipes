@@ -6,7 +6,7 @@
 api = 1
 library = "flex"
 name = "flex"
-version = "2.7.24"
+version = "2.7.26"
 revision = 1
 # the m4 beside the program: GPL-3.0-or-later (COPYING-m4, the COPYING of GNU M4 1.4.21)
 license = "BSD-3-Clause-flex AND GPL-3.0-or-later"
@@ -20,8 +20,8 @@ keywords = ["lexer", "parser", "generator", "tool"]
 programs = ["flex"]
 
 [source]
-url = "https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz"
-sha256 = "d680ebfea5d955693cc0a61076962cac547403d79c041208677c4a98ffee749b"
+url = "https://github.com/westes/flex/releases/download/v2.7.26/flex-2.7.26.tar.gz"
+sha256 = "418b74589bac73cfedf49730422a8ec6bc20f68ff564e9e65aa9a8873f18f0bc"
 
 [platforms]
 supported = ["linux"]
