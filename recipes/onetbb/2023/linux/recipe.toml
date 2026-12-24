@@ -5,7 +5,7 @@
 api = 1
 library = "onetbb"
 name = "onetbb"
-version = "2023.2.0"
+version = "2023.3.0"
 revision = 1
 license = "Apache-2.0"
 license-files = ["LICENSE.txt"]
@@ -16,8 +16,8 @@ linkage = ["static", "dynamic"]
 
 [source]
 git = "https://github.com/uxlfoundation/oneTBB"
-commit = "41158a44ab3fb7ac5df7f99ef82626c87607447f"
-tag = "v2023.2.0"
+commit = "ffcea93a2c43897055bc98b8df296ced0a5faa45"
+tag = "v2023.3.0"
 
 [platforms]
 supported = ["linux"]
