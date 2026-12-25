@@ -1,0 +1,37 @@
+# The otok recipe of LZ4 (https://github.com/otok-dev/otok): liblz4 for Android, from the release tag; static or
+# dynamic.
+[recipe]
+api = 1
+library = "lz4"
+name = "lz4"
+version = "1.12.0"
+revision = 1
+license = "BSD-2-Clause"
+license-files = ["lib/LICENSE"]
+homepage = "https://lz4.org"
+description = "LZ4, an extremely fast lossless compression library."
+keywords = ["compression", "lz4"]
+linkage = ["static", "dynamic"]
+# no global state that changes: its copies inside several dynamic libraries do not disturb each other (recipe-toml.md 3)
+independent-copies = true
+
+[source]
+git = "https://github.com/lz4/lz4"
+commit = "36f36d0f3e59668936da3d2b3a48e85cd1613062"
+tag = "v1.12.0"
+
+[platforms]
+supported = ["android"]
+build-on = ["*/ndk"]
+
+[toolchains]
+cmake = { version = ">= 3.20", default-recipe = "apotocki/cmake" }
+ninja = { version = ">= 1.10", default-recipe = "apotocki/ninja" }
+
+[[product]]
+name = "LZ4"
+libraries = ["lz4"]
+
+# the CMake names of the library (recipe-toml.md 11.4)
+[cmake.lz4]
+targets = { "LZ4::lz4{,_shared,_static}" = "LZ4", "lz4::lz4" = "LZ4" }
