@@ -11,4 +11,10 @@
 #define S_ISREG(mode) (((mode) & _S_IFMT) == _S_IFREG)
 #endif
 #define lstat(path, buf) stat(path, buf)
+/* In 2.7.31 main.c deletes a failed run's files by fstatat and unlinkat on the descriptor of their directory;
+ * Windows has none (the patch gives open_directory_of() only AT_FDCWD), so the name is used as it is. */
+#define AT_FDCWD (-100)
+#define AT_SYMLINK_NOFOLLOW 0
+#define fstatat(dirfd, path, buf, flags) stat(path, buf)
+#define unlinkat(dirfd, path, flags) unlink(path)
 #endif

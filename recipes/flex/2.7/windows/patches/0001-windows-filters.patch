@@ -109,7 +109,7 @@ diff -ruN a/src/filter.c b/src/filter.c
  		fputs (buf, to_c);
  		if (write_header)
  			fputs (buf, to_h);
-@@ -299,28 +346,7 @@
+@@ -299,34 +346,7 @@
  		 */
  		fputs ("m4_undefine([[M4_YY_IN_HEADER]])m4_dnl\n", to_h);
  		fflush (to_h);
@@ -131,9 +131,15 @@ diff -ruN a/src/filter.c b/src/filter.c
 -		lerr (_("error closing output file %s"),
 -			env.outfilename != NULL ? env.outfilename : "<stdout>");
 -
--	while (wait (0) > 0) ;
+-	/* The filters for the header file are children of this process, not
+-	 * of the main one, so their failure has to be passed on from here.
+-	 */
+-	while (wait (&status) > 0) {
+-		if (!WIFEXITED (status) || WEXITSTATUS (status) != 0)
+-			failed = true;
+-	}
 -
--	FLEX_EXIT (0);
+-	FLEX_EXIT (failed ? 1 : 0);
 -	return 0;
  }
  
@@ -414,9 +420,9 @@ diff -ruN a/src/main.c b/src/main.c
  			}
  		}
 +#endif
- 		return exit_status - 1;
- 	}
- 
+ 		/* flexfatal(), and an error inside flexend(), jump here
+ 		 * without the output having been deleted.
+ 		 */
 @@ -317,6 +325,35 @@
  	return slash != NULL ? slash + 1 : env.headerfilename;
  }
@@ -465,6 +471,40 @@ diff -ruN a/src/main.c b/src/main.c
  	}
  	filter_create_ext(output_chain, m4, "-P", (char *) 0);
  	filter_create_int(output_chain, filter_fix_linedirs, NULL);
+@@ -406,7 +447,9 @@
+ 	 * which has its output to delete.  This comes after the forks, so
+ 	 * the filters keep the default.
+ 	 */
+-	signal (SIGPIPE, SIG_IGN);
++#ifndef _WIN32
++	signal (SIGPIPE, SIG_IGN);
++#endif
+ }
+ 
+ 
+@@ -547,6 +590,14 @@
+  * has a way to say so.
+  */
+ 
++#ifdef _WIN32
++/* no directory descriptors on Windows (and MSVC has no fcntl): the name is looked up as it is */
++static int open_directory_of (const char *name, const char **leaf)
++{
++	*leaf = name;
++	return AT_FDCWD;
++}
++#else
+ static int open_directory_of (const char *name, const char **leaf)
+ {
+ #if defined(O_SEARCH)
+@@ -585,6 +636,7 @@
+ 	*leaf = slash != NULL ? slash + 1 : name;
+ 	return high;
+ }
++#endif
+ 
+ /* note_opened - remember what a name turned out to be, while the
+  * stream that flex opened on it is still open
 @@ -1305,7 +1346,7 @@
  			snprintf (tablesfilename, nbytes, tablesfile_template, ctrl.prefix);
  		}
